@@ -1,0 +1,2022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Workforce Management — AZTV Media Group</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.7.0/dist/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --accent:#1a5eb8;--accent-light:#e8f1fd;--accent-mid:#3b7dd8;--accent-dark:#0e3d80;
+  --success:#1a8f68;--success-light:#e6f7f2;
+  --warn:#c47d0a;--warn-light:#fef6e4;
+  --danger:#c0392b;--danger-light:#fdf0ef;
+  --purple:#7c3aed;--purple-light:#f3f0ff;
+  --amber:#b45309;--amber-light:#fffbeb;
+  --bg:#f0f2f5;--surface:#fff;--surface2:#f7f8fa;
+  --border:#e2e6ea;--border2:#d0d5dd;
+  --text:#111827;--text2:#4b5563;--text3:#9ca3af;
+  --nav-w:252px;--top-h:60px;
+  --radius:8px;--radius-lg:12px;
+  --font:'Inter',-apple-system,sans-serif;
+  --shadow:0 1px 3px rgba(0,0,0,.08);
+  --shadow-md:0 4px 16px rgba(0,0,0,.10);
+}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14px;line-height:1.5;min-height:100vh}
+
+/* TOP NAV */
+.topnav{position:fixed;top:0;left:0;right:0;height:var(--top-h);background:var(--accent-dark);display:flex;align-items:center;padding:0 1.25rem;z-index:200;gap:12px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.brand{display:flex;align-items:center;gap:10px;min-width:var(--nav-w)}
+.brand-icon{width:34px;height:34px;background:rgba(255,255,255,.15);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.brand-icon i{color:#fff;font-size:18px}
+.brand-text{color:#fff;font-size:14px;font-weight:700}
+.brand-sub{color:rgba(255,255,255,.5);font-size:11px}
+.top-path{flex:1;display:flex;align-items:center;gap:5px;font-size:12px;color:rgba(255,255,255,.55);overflow:hidden}
+.top-path span{color:#fff;font-weight:600;white-space:nowrap}
+.top-path i{font-size:10px;flex-shrink:0}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:6px;flex-shrink:0}
+.top-badge{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:6px;padding:3px 9px;color:#fff;font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:5px;white-space:nowrap}
+.top-badge:hover{background:rgba(255,255,255,.2)}
+
+/* SIDEBAR */
+.sidebar{position:fixed;top:var(--top-h);left:0;bottom:0;width:var(--nav-w);background:var(--surface);border-right:1px solid var(--border);overflow-y:auto;z-index:100;display:flex;flex-direction:column}
+.sb-sect{padding:.75rem 1rem .35rem}
+.sb-lbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text3);margin-bottom:.35rem}
+.ch-item{display:flex;align-items:center;gap:8px;padding:.4rem .55rem;border-radius:var(--radius);cursor:pointer;margin-bottom:2px;transition:all .15s}
+.ch-item:hover{background:var(--surface2)}
+.ch-item.active{background:var(--accent-light)}
+.ch-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.ch-name{font-size:13px;font-weight:600;color:var(--text);line-height:1.2}
+.ch-sub{font-size:11px;color:var(--text3)}
+.sb-div{height:1px;background:var(--border);margin:.35rem 1rem}
+.prog-list{padding:0 .5rem 0 1.4rem}
+.prog-item{display:flex;align-items:center;gap:5px;padding:.32rem .55rem;border-radius:6px;cursor:pointer;margin-bottom:1px;font-size:12.5px;color:var(--text2);transition:all .15s}
+.prog-item:hover{background:var(--surface2);color:var(--text)}
+.prog-item.active{background:var(--accent-light);color:var(--accent);font-weight:600}
+.prog-item i{font-size:12px;flex-shrink:0}
+.prog-badge{font-size:10px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:1px 5px;color:var(--text3);margin-left:auto;white-space:nowrap}
+.prog-item.active .prog-badge{background:var(--accent-light);border-color:var(--accent-light);color:var(--accent)}
+.add-link{display:flex;align-items:center;gap:5px;padding:.32rem .55rem;border-radius:6px;cursor:pointer;font-size:12px;color:var(--text3);transition:all .15s;margin:2px .5rem 0 1.4rem}
+.add-link:hover{color:var(--accent);background:var(--accent-light)}
+
+/* MAIN */
+.main{margin-left:var(--nav-w);margin-top:var(--top-h);padding:1.25rem;min-height:calc(100vh - var(--top-h))}
+
+/* TABS */
+.page-tabs{display:flex;gap:2px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:3px;margin-bottom:1.125rem;width:fit-content;flex-wrap:wrap}
+.page-tab{display:flex;align-items:center;gap:5px;padding:.38rem .8rem;border-radius:7px;font-size:12.5px;font-weight:500;cursor:pointer;color:var(--text2);border:none;background:none;transition:all .15s;font-family:var(--font);white-space:nowrap}
+.page-tab:hover{background:var(--surface2);color:var(--text)}
+.page-tab.active{background:var(--accent);color:#fff;box-shadow:var(--shadow)}
+
+/* CARDS */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.125rem;margin-bottom:.875rem;box-shadow:var(--shadow)}
+.card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:.875rem}
+.card-title{font-size:12px;font-weight:700;color:var(--text);display:flex;align-items:center;gap:6px;text-transform:uppercase;letter-spacing:.05em}
+.card-title i{font-size:15px;color:var(--accent)}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:5px;padding:.35rem .8rem;border-radius:var(--radius);font-size:12.5px;font-weight:500;cursor:pointer;font-family:var(--font);border:1px solid var(--border2);background:var(--surface);color:var(--text2);transition:all .15s;white-space:nowrap}
+.btn:hover{background:var(--surface2);color:var(--text)}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-mid);border-color:var(--accent-mid);color:#fff}
+.btn-success{background:var(--success);border-color:var(--success);color:#fff}
+.btn-success:hover{background:#15775a;color:#fff}
+.btn-sm{padding:.25rem .6rem;font-size:12px}
+.btn-danger{color:var(--danger);border-color:var(--danger);background:var(--danger-light)}
+.btn-danger:hover{background:var(--danger);color:#fff}
+.icon-btn{background:none;border:none;cursor:pointer;color:var(--text3);padding:3px;border-radius:5px;display:inline-flex;align-items:center;font-size:14px;transition:all .15s;font-family:inherit}
+.icon-btn:hover{color:var(--danger);background:var(--danger-light)}
+
+/* FORM */
+label.fl{font-size:11px;font-weight:600;color:var(--text2);display:block;margin-bottom:3px;text-transform:uppercase;letter-spacing:.04em}
+input,select,textarea{font-family:var(--font);font-size:13px;color:var(--text);background:var(--surface);border:1px solid var(--border2);border-radius:var(--radius);padding:.33rem .6rem;width:100%;transition:border-color .15s;outline:none}
+input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(26,94,184,.1)}
+input.invalid{border-color:var(--danger);background:var(--danger-light)}
+input[type=number]{-moz-appearance:textfield}
+.fg{margin-bottom:.7rem}
+
+/* METRICS */
+.metrics{display:grid;gap:.6rem;margin-bottom:.875rem}
+.m4{grid-template-columns:repeat(4,1fr)}
+.m5{grid-template-columns:repeat(5,1fr)}
+.m6{grid-template-columns:repeat(6,1fr)}
+.metric{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:.875rem;text-align:center}
+.metric-val{font-size:21px;font-weight:700;color:var(--text);line-height:1.1}
+.metric-lbl{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--text3);margin-top:3px;font-weight:600}
+.m-ok{border-color:#b7e4d2;background:var(--success-light)}
+.m-warn{border-color:#f5d6a0;background:var(--warn-light)}
+.m-danger{border-color:#f5b5b0;background:var(--danger-light)}
+.m-purple{border-color:#c4b5fd;background:var(--purple-light)}
+.m-blue{border-color:#93c5fd;background:#eff6ff}
+
+/* EPISODES */
+.ep-strip{display:flex;flex-wrap:wrap;gap:6px}
+.ep-chip{display:inline-flex;align-items:center;gap:4px;padding:.28rem .7rem;border-radius:18px;font-size:12px;font-weight:600;cursor:pointer;border:1.5px solid var(--border);background:var(--surface2);color:var(--text2);transition:all .15s;white-space:nowrap}
+.ep-chip:hover{border-color:var(--accent-mid);color:var(--accent);background:var(--accent-light)}
+.ep-chip.active{border-color:var(--accent);background:var(--accent);color:#fff}
+.ep-chip.new-ep{border-style:dashed;color:var(--text3)}
+.ep-chip.new-ep:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-light)}
+.ep-status{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;padding:2px 8px;border-radius:10px}
+.st-draft{background:#f3f4f6;color:#6b7280}
+.st-progress{background:var(--warn-light);color:var(--warn)}
+.st-saved{background:var(--success-light);color:var(--success)}
+.st-exported{background:var(--purple-light);color:var(--purple)}
+
+/* ACTIVITY BLOCKS */
+.act-block{border:1px solid var(--border);border-radius:var(--radius-lg);margin-bottom:.7rem;overflow:hidden}
+.act-hdr{display:flex;align-items:center;gap:8px;padding:.55rem .875rem;background:var(--surface2);border-bottom:1px solid var(--border)}
+.act-num{width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.act-name{font-size:13px;font-weight:700;flex:1;color:var(--text)}
+.act-badge{font-size:11px;font-weight:600;padding:2px 7px;border-radius:10px;white-space:nowrap}
+.act-body{padding:.7rem .875rem}
+
+/* WORKER ROW — person | res-type | dept | fn | hours | cap | util | del */
+.wr{display:grid;grid-template-columns:160px 120px 100px 100px 95px 70px 145px 60px 26px;gap:5px;align-items:center;padding:.22rem 0;border-bottom:1px solid var(--border)}
+.wr:last-of-type{border-bottom:none}
+.wr-hdr span{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--text3)}
+.wr-hdr{padding-bottom:.35rem;border-bottom:1px solid var(--border);margin-bottom:.15rem}
+.cap-wrap{display:flex;flex-direction:column;gap:2px}
+.cap-bar{height:4px;border-radius:2px;background:var(--border);overflow:hidden}
+.cap-fill{height:100%;border-radius:2px;transition:width .3s}
+.cap-ok{background:var(--success)}.cap-warn{background:var(--warn)}.cap-over{background:var(--danger)}
+.cap-txt{font-size:10px;color:var(--text3);font-weight:500}
+.add-wbtn{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--accent);background:none;border:none;cursor:pointer;padding:.4rem 0;font-family:var(--font);font-weight:500}
+.add-wbtn:hover{opacity:.7}
+.add-act-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:6px;padding:.6rem;border-radius:var(--radius-lg);border:2px dashed var(--border2);background:none;cursor:pointer;font-size:13px;font-weight:500;color:var(--text3);font-family:var(--font);transition:all .15s;margin-top:.5rem}
+.add-act-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-light)}
+
+/* TABLES */
+.dtbl{width:100%;border-collapse:collapse}
+.dtbl th{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--text3);padding:.5rem .7rem;background:var(--surface2);border-bottom:2px solid var(--border);text-align:left;white-space:nowrap}
+.dtbl td{padding:.5rem .7rem;border-bottom:1px solid var(--border);font-size:13px;color:var(--text)}
+.dtbl tr:last-child td{border-bottom:none}
+.dtbl tr:hover td{background:var(--surface2)}
+.dtbl tfoot td{background:var(--accent-light);font-weight:700;color:var(--accent-dark);border-top:2px solid var(--border2)}
+.dtbl.compact td,.dtbl.compact th{padding:.38rem .6rem}
+
+/* PILLS */
+.pill{display:inline-flex;align-items:center;padding:2px 7px;border-radius:10px;font-size:11px;font-weight:600;white-space:nowrap}
+.pill-ok{background:var(--success-light);color:#0f5c44}
+.pill-warn{background:var(--warn-light);color:#7a4d06}
+.pill-over{background:var(--danger-light);color:#7b2020}
+.pill-blue{background:var(--accent-light);color:var(--accent-dark)}
+.pill-purple{background:var(--purple-light);color:var(--purple)}
+.pill-gray{background:var(--surface2);color:var(--text2);border:1px solid var(--border)}
+.pill-amber{background:var(--amber-light);color:var(--amber)}
+.pill-ext{background:#fdf4ff;color:#9333ea;border:1px solid #e9d5ff}
+
+/* TRACE STEPPER */
+.tsteps{display:flex;align-items:center;gap:0;overflow-x:auto;padding:.25rem 0}
+.tstep{display:flex;flex-direction:column;align-items:center;min-width:90px;cursor:pointer}
+.tstep-dot{width:26px;height:26px;border-radius:50%;border:2px solid var(--border2);background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--text3);transition:all .2s;flex-shrink:0}
+.tstep.done .tstep-dot{background:var(--success);border-color:var(--success);color:#fff}
+.tstep.active .tstep-dot{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 0 0 4px var(--accent-light)}
+.tstep-lbl{font-size:10px;font-weight:600;color:var(--text3);margin-top:4px;text-align:center;text-transform:uppercase;letter-spacing:.03em;line-height:1.2}
+.tstep.done .tstep-lbl,.tstep.active .tstep-lbl{color:var(--text2)}
+.tstep-line{flex:1;height:2px;background:var(--border);margin-bottom:14px}
+.tstep.done+.tstep-line{background:var(--success)}
+
+/* UTIL BAR */
+.util-bar{height:7px;border-radius:4px;background:var(--border);overflow:hidden;flex:1}
+.util-fill{height:100%;border-radius:4px}
+
+/* EXCEPTION FLAGS */
+.exc-row{display:flex;align-items:center;gap:10px;padding:.55rem .875rem;border-bottom:1px solid var(--border);font-size:13px}
+.exc-row:last-child{border-bottom:none}
+.exc-icon{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px}
+.exc-red{background:var(--danger-light);color:var(--danger)}
+.exc-warn{background:var(--warn-light);color:var(--warn)}
+.exc-info{background:var(--accent-light);color:var(--accent)}
+
+/* DRILL-DOWN REPORT */
+.drill-ch{border:1px solid var(--border);border-radius:var(--radius-lg);margin-bottom:.875rem;overflow:hidden}
+.drill-ch-hdr{display:flex;align-items:center;gap:8px;padding:.625rem 1rem;background:var(--accent-dark);color:#fff;cursor:pointer;font-weight:600;font-size:13px}
+.drill-prog{border-top:1px solid var(--border)}
+.drill-prog-hdr{display:flex;align-items:center;gap:8px;padding:.5rem 1rem .5rem 1.75rem;background:var(--accent-light);cursor:pointer;font-weight:600;font-size:12.5px;color:var(--accent-dark);border-bottom:1px solid var(--border)}
+.drill-ep-row{display:grid;grid-template-columns:1fr 80px 80px 80px 80px 100px;gap:4px;padding:.42rem 1rem .42rem 2.5rem;border-bottom:1px solid var(--border);font-size:12.5px;align-items:center}
+.drill-ep-row:last-child{border-bottom:none}
+.drill-ep-row.hdr{background:var(--surface2);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--text3)}
+.drill-tot{background:var(--success-light);font-weight:700;color:#0f5c44;border-top:2px solid var(--border2)}
+
+/* PLAN / ACTUAL TABS */
+.pa-tabs{display:flex;gap:3px;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);padding:3px;width:fit-content;margin-bottom:.875rem}
+.pa-tab{display:flex;align-items:center;gap:5px;padding:.32rem .875rem;border-radius:6px;font-size:12.5px;font-weight:600;cursor:pointer;border:none;font-family:var(--font);transition:all .15s;color:var(--text2);background:none}
+.pa-tab:hover{color:var(--text)}
+.pa-tab.plan-active{background:var(--accent);color:#fff}
+.pa-tab.actual-active{background:var(--success);color:#fff}
+
+/* VARIANCE */
+.var-pos{color:var(--danger);font-weight:700}   /* over plan */
+.var-neg{color:var(--success);font-weight:700}  /* under plan */
+.var-zero{color:var(--text3)}
+.pill-var-over{background:var(--danger-light);color:var(--danger);font-weight:700}
+.pill-var-ok{background:var(--success-light);color:var(--success);font-weight:700}
+.pill-no-plan{background:#f3f4f6;color:var(--text3)}
+
+/* PLAN VS ACTUAL TABLE */
+.pva-row{display:grid;align-items:center;padding:.45rem .75rem;border-bottom:1px solid var(--border);font-size:12.5px}
+.pva-row:last-child{border-bottom:none}
+.pva-row.hdr{background:var(--surface2);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--text3)}
+.pva-row.tot{background:var(--accent-light);font-weight:700;color:var(--accent-dark)}
+.pva-row.over{background:#fff5f5}
+.pva-row.under{background:#f0fdf8}
+
+/* EXPORT BAR */
+/* EXPORT BAR */
+.export-bar{display:flex;align-items:center;gap:10px;padding:.75rem 1rem;background:var(--success-light);border:1px solid #b7e4d2;border-radius:var(--radius-lg);margin-bottom:.875rem}
+.export-bar i{color:var(--success);font-size:20px;flex-shrink:0}
+.export-bar p{font-size:13px;flex:1;color:#0f5c44;font-weight:500}
+
+/* MISC */
+.hidden{display:none!important}
+.flex{display:flex;align-items:center}
+.gap-sm{gap:7px}.gap-md{gap:12px}
+.mt-sm{margin-top:.5rem}.mt-md{margin-top:.875rem}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.7rem}
+.text-muted{color:var(--text3);font-size:12px}.text-sm{font-size:12px}
+.fw-600{font-weight:600}.text-accent{color:var(--accent)}
+.sdiv{border:none;border-top:1px solid var(--border);margin:.75rem 0}
+.empty-state{text-align:center;padding:2.5rem 1rem;color:var(--text3)}
+.empty-state i{font-size:32px;display:block;margin-bottom:.5rem;color:var(--border2)}
+.empty-state p{font-size:13px}
+.toast{position:fixed;bottom:1.25rem;right:1.25rem;background:#111827;color:#fff;padding:.5rem 1rem;border-radius:var(--radius);font-size:13px;font-weight:500;opacity:0;transition:all .25s;pointer-events:none;z-index:1000;display:flex;align-items:center;gap:6px;box-shadow:var(--shadow-md)}
+.toast.show{opacity:1}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.42);z-index:500;display:flex;align-items:center;justify-content:center}
+.modal-box{background:var(--surface);border-radius:var(--radius-lg);padding:1.375rem;width:480px;max-width:95vw;box-shadow:var(--shadow-md);animation:mIn .18s ease;max-height:90vh;overflow-y:auto}
+@keyframes mIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+.modal-title{font-size:15px;font-weight:700;margin-bottom:1rem;color:var(--text);display:flex;align-items:center;gap:7px}
+.modal-title i{color:var(--accent)}
+.modal-footer{display:flex;gap:7px;margin-top:1rem}
+.page{display:none}.page.active{display:block}
+.wf-chip{display:inline-flex;align-items:center;gap:4px;padding:.25rem .625rem;border-radius:14px;font-size:11px;font-weight:600;border:1.5px solid var(--border);cursor:pointer;transition:all .15s;margin:2px}
+.wf-chip.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.wf-chip:not(.active){background:var(--surface2);color:var(--text2)}
+.wf-chip:not(.active):hover{border-color:var(--accent-mid);color:var(--accent)}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="brand">
+    <div class="brand-icon"><i class="ti ti-device-tv" id="brand-icon"></i></div>
+    <div>
+      <div class="brand-text">Workforce Management</div>
+      <div class="brand-sub" id="brand-sub">AZTV Media Group</div>
+    </div>
+  </div>
+  <div class="top-path" id="top-path"></div>
+  <div class="top-right">
+    <div class="top-badge" onclick="setPage('settings')"><i class="ti ti-calendar"></i><span id="top-month">May 2026</span></div>
+    <div class="top-badge" onclick="setPage('settings')"><i class="ti ti-settings"></i></div>
+  </div>
+</nav>
+
+<aside class="sidebar">
+  <div class="sb-sect">
+    <div class="sb-lbl">Channels</div>
+    <div id="ch-list"></div>
+  </div>
+  <div id="prog-section" class="hidden">
+    <div class="sb-div"></div>
+    <div class="sb-sect" style="padding-bottom:0"><div class="sb-lbl">Programmes / Shows</div></div>
+    <div class="prog-list" id="prog-list"></div>
+    <div class="add-link" onclick="showAddProg()"><i class="ti ti-plus"></i>Add programme</div>
+  </div>
+</aside>
+
+<main class="main">
+  <div class="page-tabs">
+    <button class="page-tab active" onclick="setPage('allocation')" id="tab-allocation"><i class="ti ti-calendar-stats"></i>Allocation</button>
+    <button class="page-tab" onclick="setPage('reports')" id="tab-reports"><i class="ti ti-chart-bar"></i>Reports</button>
+    <button class="page-tab" onclick="setPage('exceptions')" id="tab-exceptions"><i class="ti ti-alert-triangle"></i>Exceptions</button>
+    <button class="page-tab" onclick="setPage('payroll')" id="tab-payroll"><i class="ti ti-report-money"></i>Payroll / Export</button>
+    <button class="page-tab" onclick="setPage('roster')" id="tab-roster"><i class="ti ti-users"></i>Roster</button>
+    <button class="page-tab" onclick="setPage('settings')" id="tab-settings"><i class="ti ti-settings"></i>Settings</button>
+  </div>
+
+  <!-- ALLOCATION -->
+  <div class="page active" id="page-allocation">
+    <div id="alloc-placeholder" class="empty-state">
+      <i class="ti ti-arrow-left"></i>
+      <p>Select a channel → programme from the sidebar</p>
+    </div>
+    <div id="alloc-content" class="hidden">
+      <!-- episodes -->
+      <!-- Step 1: Create broadcast instance for this programme -->
+      <div class="card" id="ep-create-card">
+        <div class="card-title" style="margin-bottom:.875rem"><i class="ti ti-calendar-plus"></i>Create broadcast instance</div>
+        <div style="display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap">
+          <div style="flex:0 0 auto">
+            <label class="fl">Broadcast date</label>
+            <input type="date" id="quick-ep-date" style="width:170px" value="" onchange="suggestEpLabel(this.value)">
+          </div>
+          <div style="flex:1;min-width:200px">
+            <label class="fl">Instance label</label>
+            <input type="text" id="quick-ep-label" placeholder="e.g. 16 May buraxılışı" style="width:100%">
+          </div>
+          <div style="flex:0 0 auto">
+            <button class="btn btn-primary" onclick="quickCreateEp()"><i class="ti ti-plus"></i>Create</button>
+          </div>
+        </div>
+        <p class="text-muted mt-sm">Select date and label, then fill in activities for this broadcast instance.</p>
+      </div>
+
+      <!-- Step 2: Existing broadcast instances for this programme -->
+      <div class="card" id="ep-list-card">
+        <div class="card-head" style="margin-bottom:.5rem">
+          <div class="card-title"><i class="ti ti-calendar-event"></i>Broadcast instances <span id="ep-count-badge" class="pill pill-gray" style="margin-left:6px"></span></div>
+        </div>
+        <div id="ep-strip" style="min-height:32px"></div>
+      </div>
+
+      <!-- episode detail -->
+      <div id="ep-detail" class="hidden">
+        <!-- trace stepper -->
+        <div class="card" style="padding:.875rem 1.125rem;margin-bottom:.875rem">
+          <div class="flex gap-md" style="justify-content:space-between;margin-bottom:.625rem">
+            <div class="card-title" style="margin-bottom:0"><i class="ti ti-route"></i>Episode trace — setup to export</div>
+            <div id="ep-status-badge"></div>
+          </div>
+          <div class="tsteps" id="tsteps">
+            <div class="tstep active" onclick="traceGo(0)"><div class="tstep-dot">1</div><div class="tstep-lbl">Setup</div></div>
+            <div class="tstep-line"></div>
+            <div class="tstep" onclick="traceGo(1)"><div class="tstep-dot">2</div><div class="tstep-lbl">Activities</div></div>
+            <div class="tstep-line"></div>
+            <div class="tstep" onclick="traceGo(2)"><div class="tstep-dot">3</div><div class="tstep-lbl">Time entry</div></div>
+            <div class="tstep-line"></div>
+            <div class="tstep" onclick="traceGo(3)"><div class="tstep-dot">4</div><div class="tstep-lbl">Analysis</div></div>
+            <div class="tstep-line"></div>
+            <div class="tstep" onclick="traceGo(4)"><div class="tstep-dot">5</div><div class="tstep-lbl">Export</div></div>
+          </div>
+        </div>
+
+        <!-- metrics -->
+        <div class="metrics m6" id="ep-metrics"></div>
+
+        <!-- Plan / Actual panel -->
+        <div id="alloc-panel">
+          <div class="flex gap-md" style="justify-content:space-between;margin-bottom:.75rem;flex-wrap:wrap;gap:.5rem">
+            <div class="pa-tabs">
+              <button class="pa-tab plan-active" id="pa-tab-plan" onclick="setPATab('plan')"><i class="ti ti-clipboard-list"></i>Plan</button>
+              <button class="pa-tab" id="pa-tab-actual" onclick="setPATab('actual')"><i class="ti ti-clock-check"></i>Actual</button>
+              <button class="pa-tab" id="pa-tab-variance" onclick="setPATab('variance')"><i class="ti ti-arrows-diff"></i>Plan vs Actual</button>
+            </div>
+            <div class="flex gap-sm">
+              <button class="btn btn-sm" onclick="showAnalysis()"><i class="ti ti-chart-pie"></i>Analysis</button>
+              <button class="btn btn-sm btn-success" onclick="saveEp()"><i class="ti ti-device-floppy"></i>Save</button>
+            </div>
+          </div>
+
+          <!-- Plan tab -->
+          <div id="pa-plan-view">
+            <div class="flex gap-sm" style="margin-bottom:.625rem">
+              <div style="font-size:12px;color:var(--text2);background:var(--accent-light);border-radius:var(--radius);padding:.35rem .75rem;display:flex;align-items:center;gap:5px">
+                <i class="ti ti-info-circle" style="color:var(--accent)"></i>
+                Enter planned hours for each activity — this becomes your baseline for variance tracking
+              </div>
+            </div>
+            <div id="plan-acts-wrap"></div>
+            <button class="add-act-btn" onclick="addAct('plan')"><i class="ti ti-plus"></i>Add planned activity</button>
+          </div>
+
+          <!-- Actual tab -->
+          <div id="pa-actual-view" class="hidden">
+            <div class="flex gap-sm" style="margin-bottom:.625rem">
+              <div style="font-size:12px;color:var(--text2);background:var(--success-light);border-radius:var(--radius);padding:.35rem .75rem;display:flex;align-items:center;gap:5px">
+                <i class="ti ti-clock-check" style="color:var(--success)"></i>
+                Enter actual hours worked — compared against the plan to calculate variance
+              </div>
+            </div>
+            <div id="actual-acts-wrap"></div>
+            <button class="add-act-btn" onclick="addAct('actual')"><i class="ti ti-plus"></i>Add actual activity</button>
+          </div>
+
+          <!-- Variance tab -->
+          <div id="pa-variance-view" class="hidden">
+            <div id="variance-content"></div>
+          </div>
+        </div>
+
+        <!-- analysis panel -->
+        <div id="analysis-panel" class="hidden">
+          <div class="flex gap-md" style="justify-content:space-between;margin-bottom:.875rem">
+            <div class="card-title" style="font-size:13px"><i class="ti ti-chart-pie"></i>Episode analysis</div>
+            <div class="flex gap-sm">
+              <button class="btn btn-sm" onclick="showAlloc()"><i class="ti ti-edit"></i>Back to edit</button>
+              <button class="btn btn-sm btn-primary" onclick="setPage('payroll')"><i class="ti ti-report-money"></i>Go to export</button>
+            </div>
+          </div>
+          <div class="metrics m5" id="sum-metrics"></div>
+          <div class="card mt-md"><div class="card-title" style="margin-bottom:.75rem"><i class="ti ti-users"></i>By person</div><div id="sum-person"></div></div>
+          <div class="card mt-md"><div class="card-title" style="margin-bottom:.75rem"><i class="ti ti-building"></i>By department</div><div id="sum-dept"></div></div>
+          <div class="card mt-md"><div class="card-title" style="margin-bottom:.75rem"><i class="ti ti-list-check"></i>By activity</div><div id="sum-act"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REPORTS -->
+  <div class="page" id="page-reports">
+    <div class="flex gap-sm" style="justify-content:space-between;align-items:center;margin-bottom:.875rem;flex-wrap:wrap;gap:.5rem">
+      <div class="card-title" style="font-size:13px"><i class="ti ti-chart-bar"></i>Operational allocation & utilisation — <span class="text-accent" id="rep-month-lbl"></span></div>
+      <div class="flex gap-sm" style="flex-wrap:wrap">
+        <select id="rep-ch" onchange="onRepChChange()" style="width:145px"></select>
+        <select id="rep-prog" onchange="renderReports()" style="width:160px"></select>
+      </div>
+    </div>
+    <!-- sub-tabs -->
+    <div style="display:flex;gap:4px;margin-bottom:.875rem;flex-wrap:wrap">
+      <button class="btn btn-sm" id="rtab-alloc" onclick="showRepTab('alloc')"><i class="ti ti-layout-rows"></i>Allocation</button>
+      <button class="btn btn-sm" id="rtab-util" onclick="showRepTab('util')"><i class="ti ti-chart-bar"></i>Utilisation</button>
+      <button class="btn btn-sm" id="rtab-time" onclick="showRepTab('time')"><i class="ti ti-clock"></i>Time consumption</button>
+      <button class="btn btn-sm" id="rtab-pva" onclick="showRepTab('pva')" style="background:var(--accent);color:#fff;border-color:var(--accent)"><i class="ti ti-arrows-diff"></i>Plan vs Actual</button>
+    </div>
+    <div id="rep-alloc-view" class="hidden"><div id="drill-content"></div></div>
+    <div id="rep-util-view" class="hidden"><div id="util-content"></div></div>
+    <div id="rep-time-view" class="hidden"><div id="time-content"></div></div>
+    <div id="rep-pva-view"><div id="pva-content"></div></div>
+  </div>
+
+  <!-- EXCEPTIONS -->
+  <div class="page" id="page-exceptions">
+    <div class="flex gap-sm" style="justify-content:space-between;align-items:center;margin-bottom:.875rem">
+      <div class="card-title" style="font-size:13px"><i class="ti ti-alert-triangle"></i>Exceptions & approval flags — <span class="text-accent" id="exc-month-lbl"></span></div>
+      <button class="btn btn-sm" onclick="renderExceptions()"><i class="ti ti-refresh"></i>Refresh</button>
+    </div>
+    <div id="exceptions-content"></div>
+  </div>
+
+  <!-- PAYROLL / EXPORT -->
+  <div class="page" id="page-payroll">
+    <div class="flex gap-sm" style="justify-content:space-between;align-items:center;margin-bottom:.875rem;flex-wrap:wrap;gap:.5rem">
+      <div class="card-title" style="font-size:13px"><i class="ti ti-report-money"></i>Payroll & management export</div>
+      <div class="flex gap-sm" style="flex-wrap:wrap">
+        <select id="pay-ch" onchange="onPayChChange()" style="width:145px"></select>
+        <select id="pay-prog" onchange="onPayProgChange()" style="width:155px"></select>
+        <select id="pay-ep" onchange="renderPayroll()" style="width:175px"></select>
+      </div>
+    </div>
+    <div id="payroll-content"></div>
+  </div>
+
+  <!-- ROSTER -->
+  <div class="page" id="page-roster">
+    <div class="flex gap-sm" style="justify-content:space-between;align-items:center;margin-bottom:.875rem">
+      <div class="card-title" style="font-size:13px"><i class="ti ti-users"></i>Staff roster</div>
+      <button class="btn btn-primary btn-sm" onclick="showAddWorker()"><i class="ti ti-user-plus"></i>Add person</button>
+    </div>
+    <div class="card" style="padding:0;overflow:hidden">
+      <table class="dtbl" id="roster-tbl">
+        <thead><tr><th>Name</th><th>Position / Role</th><th>Resource type</th><th>Department</th><th>Function</th><th>Rate AZN/h</th><th>Monthly plan</th><th>Status</th><th></th></tr></thead>
+        <tbody id="roster-body"></tbody>
+      </table>
+      <div id="roster-empty" class="empty-state"><i class="ti ti-users"></i><p>No staff. Click "Add person".</p></div>
+    </div>
+  </div>
+
+  <!-- SETTINGS -->
+  <div class="page" id="page-settings">
+    <div class="card-title" style="font-size:13px;margin-bottom:.875rem"><i class="ti ti-settings"></i>Settings</div>
+    <div class="grid2">
+      <div class="card">
+        <div class="card-title" style="margin-bottom:.75rem"><i class="ti ti-calendar"></i>Active month</div>
+        <div class="fg"><label class="fl">Month</label><input type="month" id="setting-month" onchange="updateMonth(this.value)" style="width:180px"></div>
+        <p class="text-muted">All capacity and utilisation calculations use this month.</p>
+      </div>
+      <div class="card">
+        <div class="card-title" style="margin-bottom:.75rem"><i class="ti ti-database"></i>Data</div>
+        <p class="text-muted" style="margin-bottom:.75rem">Stored in browser local storage.</p>
+        <button class="btn btn-sm" onclick="exportAll()"><i class="ti ti-download"></i>Export JSON</button>
+        <hr class="sdiv">
+        <button class="btn btn-sm btn-danger" onclick="clearAll()"><i class="ti ti-trash"></i>Reset all data</button>
+      </div>
+    </div>
+    <div class="card mt-md">
+      <div class="card-title" style="margin-bottom:.75rem"><i class="ti ti-device-tv"></i>Channels & programmes</div>
+      <div id="settings-ch-list"></div>
+      <button class="btn btn-sm btn-primary mt-sm" onclick="showAddCh()"><i class="ti ti-plus"></i>Add channel</button>
+    </div>
+  </div>
+</main>
+
+<div id="modal-root"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ═══════════════════════════════════════════
+   CONSTANTS
+═══════════════════════════════════════════ */
+// Full activity catalogue (13 activities)
+const ACT_ALL = [
+  'Pre-approval concept & planning',
+  'Post-approval scripting',
+  'Casting, contracts & logistics',
+  'Production setup',
+  'Production execution',
+  'Post-production',
+  'Airing / non-live transmission',
+  'Rights negotiation & contracting',
+  'Material delivery & technical QC',
+  'Localisation & adaptation',
+  'News making desk',
+  'News gathering – shooting',
+  'News gathering – field work'
+];
+
+// Workflow type → activity subset mapping
+const WF_SUBSETS = {
+  'Non-live studio': [0,1,2,3,4,5,6],           // talk shows, contests, sports commentary
+  'Own production':  [0,1,2,3,4,5,6,7,8,9],     // movies, docuseries, fiction, travel
+  'Live outside':    [0,2,3,4,6],                 // sports events, concerts
+  'Acquired content':[7,8,9],                     // rights, delivery, QC, localisation
+  'News / Morning':  [0,4,6,10,11,12],            // news programmes, morning shows
+  'Radio non-live':  [0,1,2,3,4,5,6]             // radio recording workflow
+};
+
+const WF_TYPES = Object.keys(WF_SUBSETS);
+
+// Resource types (3 categories per demo spec)
+const RES_TYPES = ['Employee','External personnel','Shared team'];
+const POSITIONS = [
+  'Producer','Director','Scriptwriter','Writer',
+  'Presenter','Host','Reporter','Correspondent',
+  'Camera operator','Sound engineer','Lighting technician',
+  'Video editor','Graphics operator','Playout operator',
+  'Floor manager','Make-up artist','Scheduler',
+  'Guest coordinator','Production assistant',
+  'News editor','Field reporter','Translator',
+  'Archive specialist','Broadcast engineer'
+];
+const DEPARTMENTS = ['Production','Post-production','Editorial','Technical','Administration','Creative','Broadcast','News'];
+const FUNCTIONS   = ['Content creation','Technical operations','Editorial & scripting','Management','Support services','Distribution','Shared services'];
+
+const CH_COLORS = {aztv:'#1a5eb8',idman:'#1a8f68',medeni:'#c47d0a',az_radio:'#7c3aed',az_intl:'#b45309'};
+const CH_ICONS  = {aztv:'ti-device-tv',idman:'ti-device-tv',medeni:'ti-device-tv',az_radio:'ti-radio',az_intl:'ti-radio'};
+const isRadio   = id => id==='az_radio'||id==='az_intl';
+
+/* ═══════════════════════════════════════════
+   DATABASE
+═══════════════════════════════════════════ */
+let DB = {
+  channels:[
+    {id:'aztv',    name:'AZTV',                      sub:'Main channel'},
+    {id:'idman',   name:'İdman TV',                  sub:'Sports'},
+    {id:'medeni',  name:'Mədəniyyət TV',              sub:'Culture'},
+    {id:'az_radio',name:'Azərbaycan Radiosu',         sub:'105 FM'},
+    {id:'az_intl', name:'Azərbaycan Beynəlxalq Radio',sub:'International'}
+  ],
+  programmes:{
+    aztv:[
+      {id:'teleseher', name:'Telesəhər',           type:'Morning show',     wfType:'News / Morning'},
+      {id:'hedef',     name:'Hədəf',               type:'Talk show',        wfType:'Non-live studio'},
+      {id:'meqa',      name:'Meqalayihə',           type:'Documentary',      wfType:'Own production'},
+      {id:'xeber_mg',  name:'AZTV Xəbər Məqaləsi', type:'News magazine',    wfType:'News / Morning'},
+      {id:'region_mag',name:'Region Xəbər Jurnalı',type:'News magazine',    wfType:'News / Morning'}
+    ],
+    idman:[
+      {id:'futbol_rev',name:'Futbol Review',        type:'Talk show',        wfType:'Non-live studio'},
+      {id:'tennis_doc',name:'Tennis Turniri',        type:'Documentary',      wfType:'Own production'},
+      {id:'idman_mag', name:'İdman Jurnalı',         type:'News magazine',    wfType:'News / Morning'}
+    ],
+    medeni:[
+      {id:'mugam',     name:'Muğam Dünyası',        type:'Entertainment',    wfType:'Non-live studio'},
+      {id:'incesenet', name:'İncəsənət',            type:'Talk show',        wfType:'Non-live studio'},
+      {id:'film_gecesi',name:'Film Gecəsi',          type:'Acquired content', wfType:'Acquired content'}
+    ],
+    az_radio:[
+      {id:'salam_az',  name:'Salam Azərbaycan',     type:'Morning show',     wfType:'Radio non-live'},
+      {id:'radio_xeber',name:'Radio Xəbərləri',     type:'News bulletin',    wfType:'News / Morning'},
+      {id:'musiqili',  name:'Musiqili Saat',         type:'Music programme',  wfType:'Radio non-live'},
+      {id:'ictimai_soz',name:'İctimai Söz',         type:'Talk show',        wfType:'Radio non-live'},
+      {id:'radio_sport',name:'İdman Xəbərləri',     type:'Sports bulletin',  wfType:'News / Morning'},
+      {id:'axsham',    name:'Axşam Efiri',           type:'Evening show',     wfType:'Radio non-live'}
+    ],
+    az_intl:[
+      {id:'world_az',  name:'Dünyadan Xəbərlər',    type:'News bulletin',    wfType:'News / Morning'},
+      {id:'diaspora',  name:'Diaspora Səsi',         type:'Talk show',        wfType:'Radio non-live'},
+      {id:'intl_musiq',name:'Musiqi Dünyası',        type:'Music programme',  wfType:'Radio non-live'},
+      {id:'az_bugun',  name:'Azərbaycan Bu Gün',     type:'News magazine',    wfType:'News / Morning'},
+      {id:'eng_servis',name:'English Service',       type:'Foreign language', wfType:'Radio non-live'},
+      {id:'rus_servis',name:'Русская служба',        type:'Foreign language', wfType:'Radio non-live'}
+    ]
+  },
+  episodes:{},
+  workers:{},
+  month: new Date().toISOString().substr(0,7)
+};
+
+// Pre-load demo data: AZTV → Hədəf → 15 May 2026
+function seedDemoData(){
+  // Demo workers
+  const dw = [
+    {id:'w_p1',  name:'Nigar Həsənova',    resType:'Employee',          dept:'Production',      fn:'Content creation',       position:'Producer',              rate:12, plan:160},
+    {id:'w_p2',  name:'Tural Məmmədov',    resType:'Employee',          dept:'Production',      fn:'Content creation',       position:'Director',              rate:12, plan:160},
+    {id:'w_p3',  name:'Aytən Quliyeva',    resType:'Employee',          dept:'Editorial',       fn:'Editorial & scripting',  position:'Scriptwriter',          rate:10, plan:160},
+    {id:'w_p4',  name:'Rauf Əliyev',       resType:'Employee',          dept:'Production',      fn:'Content creation',       position:'Guest coordinator',     rate:10, plan:160},
+    {id:'w_p5',  name:'Lala Hüseynova',    resType:'Employee',          dept:'Production',      fn:'Content creation',       position:'Production assistant',  rate:9,  plan:160},
+    {id:'w_p6',  name:'Kamran Babayev',    resType:'Shared team',       dept:'Technical',       fn:'Technical operations',   position:'Camera operator',       rate:11, plan:160},
+    {id:'w_p7',  name:'Elnur Rəsulzadə',   resType:'Shared team',       dept:'Technical',       fn:'Technical operations',   position:'Sound engineer',        rate:11, plan:160},
+    {id:'w_p8',  name:'Sevinc Nəcəfova',   resType:'Shared team',       dept:'Technical',       fn:'Technical operations',   position:'Camera operator',       rate:9,  plan:160},
+    {id:'w_p9',  name:'Orxan Süleymanov',  resType:'Shared team',       dept:'Technical',       fn:'Technical operations',   position:'Lighting technician',   rate:9,  plan:160},
+    {id:'w_p10', name:'Günel Abbasova',    resType:'Shared team',       dept:'Technical',       fn:'Technical operations',   position:'Make-up artist',        rate:9,  plan:160},
+    {id:'w_p11', name:'Farid Əhmədov',     resType:'Shared team',       dept:'Post-production', fn:'Technical operations',   position:'Video editor',          rate:11, plan:160},
+    {id:'w_p12', name:'Nərmin Cəfərova',   resType:'Shared team',       dept:'Post-production', fn:'Technical operations',   position:'Video editor',          rate:10, plan:160},
+    {id:'w_p13', name:'Rəşad İsmayılov',   resType:'Shared team',       dept:'Post-production', fn:'Technical operations',   position:'Video editor',          rate:10, plan:160},
+    {id:'w_p14', name:'Lalə Məlikova',     resType:'Shared team',       dept:'Creative',        fn:'Technical operations',   position:'Graphics operator',     rate:9,  plan:160},
+    {id:'w_p15', name:'Emil Qəhrəmanov',   resType:'Shared team',       dept:'Creative',        fn:'Technical operations',   position:'Graphics operator',     rate:9,  plan:160},
+    {id:'w_p16', name:'Anar Hümbətov',     resType:'Employee',          dept:'Broadcast',       fn:'Distribution',           position:'Playout operator',      rate:10, plan:160},
+    {id:'w_p17', name:'Zəhra Muradova',    resType:'Employee',          dept:'Broadcast',       fn:'Distribution',           position:'Scheduler',             rate:10, plan:160},
+    {id:'w_ext1',name:'Murad Ağayev',      resType:'External personnel',dept:'Production',      fn:'Content creation',       position:'Presenter',             rate:15, plan:80},
+  ];
+  dw.forEach(w=>{ DB.workers[w.id]=w; }); // always refresh seed data to pick up new fields
+
+
+  // ── Helper: build plan/actual activities ──────────────────────────────────
+  function ep(id, channel, programme, date, label, wfType, status, planActs, actualActs){
+    DB.episodes[id]={channel,programme,date,label,wfType,status,
+        planActivities:planActs, actualActivities:actualActs,
+        activities:planActs // legacy
+      };
+  }
+
+  // Shorthand worker builders
+  const E = (wid,dept,fn,pos,h) => ({wid,resType:'Employee',dept,fn,position:pos,hours:h});
+  const S = (wid,dept,fn,pos,h) => ({wid,resType:'Shared team',dept,fn,position:pos,hours:h});
+  const X = (wid,dept,fn,pos,h) => ({wid,resType:'External personnel',dept,fn,position:pos,hours:h});
+  const Pr='Production', Po='Post-production', Te='Technical', Ed='Editorial', Br='Broadcast', Cr='Creative';
+  const CC='Content creation', TO='Technical operations', ES='Editorial & scripting', Di='Distribution';
+
+  // ════════════════════════════════════════════════════════════
+  // HƏDƏF (Talk show — Non-live studio)
+  // ════════════════════════════════════════════════════════════
+  // Episode 1: 8 May recording
+  ep('ep_hedef1','aztv','hedef','2026-05-08','8 May recording','Non-live studio','saved',
+    [ // PLAN
+      {activity:'Pre-approval concept & planning', workers:[E('w_p1',Pr,CC,'Producer',2), E('w_p2',Pr,CC,'Director',2)]},
+      {activity:'Post-approval scripting',         workers:[E('w_p3',Ed,ES,'Scriptwriter',4)]},
+      {activity:'Casting, contracts & logistics',  workers:[E('w_p4',Pr,CC,'Guest coordinator',1.5), E('w_p5',Pr,CC,'Production assistant',1.5)]},
+      {activity:'Production setup',                workers:[E('w_p2',Pr,CC,'Director',2), S('w_p6',Te,TO,'Camera operator',2), S('w_p8',Te,TO,'Camera operator',2), S('w_p9',Te,TO,'Lighting technician',2), S('w_p10',Te,TO,'Make-up artist',2)]},
+      {activity:'Production execution',            workers:[X('w_ext1',Pr,CC,'Presenter',3), E('w_p2',Pr,CC,'Director',3), S('w_p6',Te,TO,'Camera operator',3), S('w_p7',Te,TO,'Sound engineer',3), S('w_p8',Te,TO,'Camera operator',3), S('w_p9',Te,TO,'Lighting technician',3), E('w_p4',Pr,CC,'Guest coordinator',3), E('w_p5',Pr,CC,'Production assistant',3)]},
+      {activity:'Post-production',                 workers:[S('w_p11',Po,TO,'Video editor',4), S('w_p12',Po,TO,'Video editor',4), S('w_p13',Po,TO,'Video editor',4), S('w_p14',Cr,TO,'Graphics operator',4), S('w_p15',Cr,TO,'Graphics operator',4)]},
+      {activity:'Airing / non-live transmission',  workers:[E('w_p16',Br,Di,'Playout operator',1), E('w_p17',Br,Di,'Scheduler',1)]}
+    ],
+    [ // ACTUAL — slight overrun on execution, under on scripting
+      {activity:'Pre-approval concept & planning', workers:[E('w_p1',Pr,CC,'Producer',1.5), E('w_p2',Pr,CC,'Director',2)]},
+      {activity:'Post-approval scripting',         workers:[E('w_p3',Ed,ES,'Scriptwriter',3.5)]},
+      {activity:'Casting, contracts & logistics',  workers:[E('w_p4',Pr,CC,'Guest coordinator',2), E('w_p5',Pr,CC,'Production assistant',1.5)]},
+      {activity:'Production setup',                workers:[E('w_p2',Pr,CC,'Director',2), S('w_p6',Te,TO,'Camera operator',2.5), S('w_p8',Te,TO,'Camera operator',2), S('w_p9',Te,TO,'Lighting technician',2), S('w_p10',Te,TO,'Make-up artist',2)]},
+      {activity:'Production execution',            workers:[X('w_ext1',Pr,CC,'Presenter',3.5), E('w_p2',Pr,CC,'Director',3), S('w_p6',Te,TO,'Camera operator',3.5), S('w_p7',Te,TO,'Sound engineer',3), S('w_p8',Te,TO,'Camera operator',3), S('w_p9',Te,TO,'Lighting technician',3), E('w_p4',Pr,CC,'Guest coordinator',3), E('w_p5',Pr,CC,'Production assistant',3)]},
+      {activity:'Post-production',                 workers:[S('w_p11',Po,TO,'Video editor',4.5), S('w_p12',Po,TO,'Video editor',4), S('w_p13',Po,TO,'Video editor',4), S('w_p14',Cr,TO,'Graphics operator',3.5), S('w_p15',Cr,TO,'Graphics operator',4)]},
+      {activity:'Airing / non-live transmission',  workers:[E('w_p16',Br,Di,'Playout operator',1), E('w_p17',Br,Di,'Scheduler',1.5)]}
+    ]
+  );
+
+  // Episode 2: 15 May recording (original demo)
+  ep('ep_hedef2','aztv','hedef','2026-05-15','15 May recording','Non-live studio','saved',
+    [ // PLAN
+      {activity:'Pre-approval concept & planning', workers:[E('w_p1',Pr,CC,'Producer',2), E('w_p2',Pr,CC,'Director',2)]},
+      {activity:'Post-approval scripting',         workers:[E('w_p3',Ed,ES,'Scriptwriter',4)]},
+      {activity:'Casting, contracts & logistics',  workers:[E('w_p4',Pr,CC,'Guest coordinator',1.5), E('w_p5',Pr,CC,'Production assistant',1.5)]},
+      {activity:'Production setup',                workers:[E('w_p2',Pr,CC,'Director',2), S('w_p6',Te,TO,'Camera operator',2), S('w_p8',Te,TO,'Camera operator',2), S('w_p9',Te,TO,'Lighting technician',2), S('w_p10',Te,TO,'Make-up artist',2)]},
+      {activity:'Production execution',            workers:[X('w_ext1',Pr,CC,'Presenter',3), E('w_p2',Pr,CC,'Director',3), S('w_p6',Te,TO,'Camera operator',3), S('w_p7',Te,TO,'Sound engineer',3), S('w_p8',Te,TO,'Camera operator',3), S('w_p9',Te,TO,'Lighting technician',3), E('w_p4',Pr,CC,'Guest coordinator',3), E('w_p5',Pr,CC,'Production assistant',3)]},
+      {activity:'Post-production',                 workers:[S('w_p11',Po,TO,'Video editor',4), S('w_p12',Po,TO,'Video editor',4), S('w_p13',Po,TO,'Video editor',4), S('w_p14',Cr,TO,'Graphics operator',4), S('w_p15',Cr,TO,'Graphics operator',4)]},
+      {activity:'Airing / non-live transmission',  workers:[E('w_p16',Br,Di,'Playout operator',1), E('w_p17',Br,Di,'Scheduler',1)]}
+    ],
+    [ // ACTUAL — over on execution & post, under on planning
+      {activity:'Pre-approval concept & planning', workers:[E('w_p1',Pr,CC,'Producer',1.5), E('w_p2',Pr,CC,'Director',2)]},
+      {activity:'Post-approval scripting',         workers:[E('w_p3',Ed,ES,'Scriptwriter',5)]},
+      {activity:'Casting, contracts & logistics',  workers:[E('w_p4',Pr,CC,'Guest coordinator',1.5), E('w_p5',Pr,CC,'Production assistant',1)]},
+      {activity:'Production setup',                workers:[E('w_p2',Pr,CC,'Director',2), S('w_p6',Te,TO,'Camera operator',2.5), S('w_p8',Te,TO,'Camera operator',2), S('w_p9',Te,TO,'Lighting technician',2), S('w_p10',Te,TO,'Make-up artist',2.5)]},
+      {activity:'Production execution',            workers:[X('w_ext1',Pr,CC,'Presenter',4), E('w_p2',Pr,CC,'Director',3.5), S('w_p6',Te,TO,'Camera operator',3), S('w_p7',Te,TO,'Sound engineer',3), S('w_p8',Te,TO,'Camera operator',3), S('w_p9',Te,TO,'Lighting technician',3), E('w_p4',Pr,CC,'Guest coordinator',3), E('w_p5',Pr,CC,'Production assistant',2.5)]},
+      {activity:'Post-production',                 workers:[S('w_p11',Po,TO,'Video editor',3.5), S('w_p12',Po,TO,'Video editor',4), S('w_p13',Po,TO,'Video editor',4), S('w_p14',Cr,TO,'Graphics operator',4), S('w_p15',Cr,TO,'Graphics operator',4.5)]},
+      {activity:'Airing / non-live transmission',  workers:[E('w_p16',Br,Di,'Playout operator',1), E('w_p17',Br,Di,'Scheduler',1.5)]}
+    ]
+  );
+
+  // Episode 3: 22 May recording — planned, actual in progress
+  ep('ep_hedef3','aztv','hedef','2026-05-22','22 May recording','Non-live studio','draft',
+    [ // PLAN
+      {activity:'Pre-approval concept & planning', workers:[E('w_p1',Pr,CC,'Producer',2), E('w_p2',Pr,CC,'Director',2)]},
+      {activity:'Post-approval scripting',         workers:[E('w_p3',Ed,ES,'Scriptwriter',4)]},
+      {activity:'Casting, contracts & logistics',  workers:[E('w_p4',Pr,CC,'Guest coordinator',1.5), E('w_p5',Pr,CC,'Production assistant',1.5)]},
+      {activity:'Production setup',                workers:[E('w_p2',Pr,CC,'Director',2), S('w_p6',Te,TO,'Camera operator',2), S('w_p8',Te,TO,'Camera operator',2), S('w_p9',Te,TO,'Lighting technician',2), S('w_p10',Te,TO,'Make-up artist',2)]},
+      {activity:'Production execution',            workers:[X('w_ext1',Pr,CC,'Presenter',3), E('w_p2',Pr,CC,'Director',3), S('w_p6',Te,TO,'Camera operator',3), S('w_p7',Te,TO,'Sound engineer',3), S('w_p8',Te,TO,'Camera operator',3), S('w_p9',Te,TO,'Lighting technician',3), E('w_p4',Pr,CC,'Guest coordinator',3), E('w_p5',Pr,CC,'Production assistant',3)]},
+      {activity:'Post-production',                 workers:[S('w_p11',Po,TO,'Video editor',4), S('w_p12',Po,TO,'Video editor',4), S('w_p13',Po,TO,'Video editor',4), S('w_p14',Cr,TO,'Graphics operator',4), S('w_p15',Cr,TO,'Graphics operator',4)]},
+      {activity:'Airing / non-live transmission',  workers:[E('w_p16',Br,Di,'Playout operator',1), E('w_p17',Br,Di,'Scheduler',1)]}
+    ],
+    [] // actual not yet entered — upcoming episode
+  );
+
+  // ════════════════════════════════════════════════════════════
+  // TELESƏHƏR (Morning show — News/Morning workflow)
+  // Different activity subset: Pre-approval, Production execution, Airing, News making desk, News gathering
+  // ════════════════════════════════════════════════════════════
+  ep('ep_tele1','aztv','teleseher','2026-05-12','12 May morning edition','News / Morning','saved',
+    [ // PLAN
+      {activity:'Pre-approval concept & planning', workers:[E('w_p1',Pr,CC,'Producer',1), E('w_p2',Pr,CC,'Director',1)]},
+      {activity:'News making desk',                workers:[E('w_p3',Ed,ES,'Scriptwriter',3), E('w_p4',Pr,CC,'Guest coordinator',2)]},
+      {activity:'News gathering – shooting',       workers:[S('w_p6',Te,TO,'Camera operator',4), E('w_p5',Pr,CC,'Production assistant',4)]},
+      {activity:'Production execution',            workers:[X('w_ext1',Pr,CC,'Presenter',2), E('w_p2',Pr,CC,'Director',2), S('w_p6',Te,TO,'Camera operator',2), S('w_p7',Te,TO,'Sound engineer',2), S('w_p9',Te,TO,'Lighting technician',2)]},
+      {activity:'Airing / non-live transmission',  workers:[E('w_p16',Br,Di,'Playout operator',1), E('w_p17',Br,Di,'Scheduler',0.5)]}
+    ],
+    [ // ACTUAL — news gathering over, execution on target
+      {activity:'Pre-approval concept & planning', workers:[E('w_p1',Pr,CC,'Producer',1), E('w_p2',Pr,CC,'Director',0.5)]},
+      {activity:'News making desk',                workers:[E('w_p3',Ed,ES,'Scriptwriter',3.5), E('w_p4',Pr,CC,'Guest coordinator',2)]},
+      {activity:'News gathering – shooting',       workers:[S('w_p6',Te,TO,'Camera operator',5), E('w_p5',Pr,CC,'Production assistant',4.5)]},
+      {activity:'Production execution',            workers:[X('w_ext1',Pr,CC,'Presenter',2), E('w_p2',Pr,CC,'Director',2), S('w_p6',Te,TO,'Camera operator',2), S('w_p7',Te,TO,'Sound engineer',2), S('w_p9',Te,TO,'Lighting technician',2)]},
+      {activity:'Airing / non-live transmission',  workers:[E('w_p16',Br,Di,'Playout operator',1), E('w_p17',Br,Di,'Scheduler',0.5)]}
+    ]
+  );
+
+  ep('ep_tele2','aztv','teleseher','2026-05-19','19 May morning edition','News / Morning','saved',
+    [ // PLAN
+      {activity:'Pre-approval concept & planning', workers:[E('w_p1',Pr,CC,'Producer',1), E('w_p2',Pr,CC,'Director',1)]},
+      {activity:'News making desk',                workers:[E('w_p3',Ed,ES,'Scriptwriter',3), E('w_p4',Pr,CC,'Guest coordinator',2)]},
+      {activity:'News gathering – shooting',       workers:[S('w_p6',Te,TO,'Camera operator',4), E('w_p5',Pr,CC,'Production assistant',4)]},
+      {activity:'Production execution',            workers:[X('w_ext1',Pr,CC,'Presenter',2), E('w_p2',Pr,CC,'Director',2), S('w_p6',Te,TO,'Camera operator',2), S('w_p7',Te,TO,'Sound engineer',2), S('w_p9',Te,TO,'Lighting technician',2)]},
+      {activity:'Airing / non-live transmission',  workers:[E('w_p16',Br,Di,'Playout operator',1), E('w_p17',Br,Di,'Scheduler',0.5)]}
+    ],
+    [ // ACTUAL — under plan on news desk, over on execution
+      {activity:'Pre-approval concept & planning', workers:[E('w_p1',Pr,CC,'Producer',0.5), E('w_p2',Pr,CC,'Director',1)]},
+      {activity:'News making desk',                workers:[E('w_p3',Ed,ES,'Scriptwriter',2.5), E('w_p4',Pr,CC,'Guest coordinator',2)]},
+      {activity:'News gathering – shooting',       workers:[S('w_p6',Te,TO,'Camera operator',4), E('w_p5',Pr,CC,'Production assistant',3.5)]},
+      {activity:'Production execution',            workers:[X('w_ext1',Pr,CC,'Presenter',2.5), E('w_p2',Pr,CC,'Director',2.5), S('w_p6',Te,TO,'Camera operator',2), S('w_p7',Te,TO,'Sound engineer',2.5), S('w_p9',Te,TO,'Lighting technician',2)]},
+      {activity:'Airing / non-live transmission',  workers:[E('w_p16',Br,Di,'Playout operator',1), E('w_p17',Br,Di,'Scheduler',0.5)]}
+    ]
+  );
+
+  ep('ep_tele3','aztv','teleseher','2026-05-26','26 May morning edition','News / Morning','draft',
+    [ // PLAN — upcoming, no actual yet
+      {activity:'Pre-approval concept & planning', workers:[E('w_p1',Pr,CC,'Producer',1), E('w_p2',Pr,CC,'Director',1)]},
+      {activity:'News making desk',                workers:[E('w_p3',Ed,ES,'Scriptwriter',3), E('w_p4',Pr,CC,'Guest coordinator',2)]},
+      {activity:'News gathering – shooting',       workers:[S('w_p6',Te,TO,'Camera operator',4), E('w_p5',Pr,CC,'Production assistant',4)]},
+      {activity:'Production execution',            workers:[X('w_ext1',Pr,CC,'Presenter',2), E('w_p2',Pr,CC,'Director',2), S('w_p6',Te,TO,'Camera operator',2), S('w_p7',Te,TO,'Sound engineer',2), S('w_p9',Te,TO,'Lighting technician',2)]},
+      {activity:'Airing / non-live transmission',  workers:[E('w_p16',Br,Di,'Playout operator',1), E('w_p17',Br,Di,'Scheduler',0.5)]}
+    ],
+    []
+  );
+}
+
+/* ═══════════════════════════════════════════
+   PERSISTENCE
+═══════════════════════════════════════════ */
+function loadDB(){
+  try{
+    const d=localStorage.getItem('wfm_aztv_v8');
+    if(d){ const p=JSON.parse(d); DB={...DB,...p}; }
+    if(!DB.workers)  DB.workers={};
+    if(!DB.episodes) DB.episodes={};
+  }catch(e){}
+}
+function saveDB(){ try{ localStorage.setItem('wfm_aztv_v8',JSON.stringify(DB)); }catch(e){} }
+
+/* ═══════════════════════════════════════════
+   HELPERS
+═══════════════════════════════════════════ */
+function toast(msg,icon='ti-check'){
+  const t=document.getElementById('toast');
+  t.innerHTML=`<i class="ti ${icon}"></i>${msg}`;
+  t.classList.add('show');
+  clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('show'),2600);
+}
+function getMonth(){ return DB.month||new Date().toISOString().substr(0,7); }
+function fmtMonth(m){ if(!m)return ''; const[y,mo]=m.split('-'); return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][parseInt(mo)-1]+' '+y; }
+function workerPlan(wid){ return DB.workers[wid]?.plan||160; }
+function workerRate(wid){ return parseFloat(DB.workers[wid]?.rate)||0; }
+function workerUsed(wid,excludeEp){
+  const m=getMonth(); let h=0;
+  Object.entries(DB.episodes).forEach(([k,ep])=>{
+    if(excludeEp&&k===excludeEp)return;
+    if(!ep.date||!ep.date.startsWith(m))return;
+    (ep.activities||[]).forEach(a=>(a.workers||[]).forEach(w=>{ if(w.wid===wid)h+=parseFloat(w.hours)||0; }));
+  });
+  return h;
+}
+function getProgWfType(){
+  const p=getActiveProg(); return p?.wfType||'Non-live studio';
+}
+function getActiveProg(){
+  return (DB.programmes[ST.channel]||[]).find(p=>p.id===ST.programme);
+}
+function getActSubset(){
+  const wf=getProgWfType();
+  const indices=WF_SUBSETS[wf]||WF_SUBSETS['Non-live studio'];
+  return indices.map(i=>ACT_ALL[i]);
+}
+function statusBadge(st){
+  const map={draft:'st-draft',progress:'st-progress',saved:'st-saved',exported:'st-exported'};
+  const lbl={draft:'Draft',progress:'In progress',saved:'Saved',exported:'Exported'};
+  const icon={draft:'ti-edit',progress:'ti-clock',saved:'ti-check',exported:'ti-upload'};
+  const s=st||'draft';
+  return `<span class="ep-status ${map[s]||'st-draft'}"><i class="ti ${icon[s]||'ti-edit'}"></i>${lbl[s]||s}</span>`;
+}
+
+/* ═══════════════════════════════════════════
+   STATE
+═══════════════════════════════════════════ */
+let ST={channel:null,programme:null,episode:null,acts:[],planActs:[],actualActs:[],paTab:'plan'};
+
+/* ═══════════════════════════════════════════
+   ROUTING
+═══════════════════════════════════════════ */
+function setPage(p){
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.page-tab').forEach(x=>x.classList.remove('active'));
+  document.getElementById('page-'+p).classList.add('active');
+  document.getElementById('tab-'+p).classList.add('active');
+  if(p==='roster')      renderRoster();
+  if(p==='settings')    renderSettingsPage();
+  if(p==='reports')     { populateRepFilters(); renderReports(); }
+  if(p==='exceptions')  renderExceptions();
+  if(p==='payroll')     { populatePayFilters(); renderPayroll(); }
+}
+
+/* ═══════════════════════════════════════════
+   SIDEBAR
+═══════════════════════════════════════════ */
+function renderSidebar(){
+  document.getElementById('ch-list').innerHTML=DB.channels.map(c=>`
+    <div class="ch-item${ST.channel===c.id?' active':''}" onclick="selCh('${c.id}')">
+      <div class="ch-dot" style="background:${CH_COLORS[c.id]||'#888'}"></div>
+      <div><div class="ch-name">${c.name}</div><div class="ch-sub">${c.sub}</div></div>
+    </div>`).join('');
+
+  const ps=document.getElementById('prog-section');
+  if(!ST.channel){ps.classList.add('hidden');return;}
+  ps.classList.remove('hidden');
+  const progs=DB.programmes[ST.channel]||[];
+  const icon=isRadio(ST.channel)?'ti-radio':'ti-player-play';
+  document.getElementById('prog-list').innerHTML=progs.map(p=>{
+    const epCount=Object.values(DB.episodes).filter(e=>e.channel===ST.channel&&e.programme===p.id).length;
+    return `<div class="prog-item${ST.programme===p.id?' active':''}" onclick="selProg('${p.id}')">
+      <i class="ti ${icon}"></i><span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${p.name}</span>
+      ${epCount>0?`<span class="prog-badge">${epCount}ep</span>`:''}
+    </div>`;
+  }).join('');
+}
+
+function selCh(id){
+  ST.channel=id; ST.programme=null; ST.episode=null; ST.acts=[];
+  const ch=DB.channels.find(c=>c.id===id);
+  document.getElementById('brand-icon').className=`ti ${CH_ICONS[id]||'ti-device-tv'}`;
+  document.getElementById('brand-sub').textContent=ch?ch.name+(ch.sub?' · '+ch.sub:''):'AZTV Media Group';
+  renderSidebar(); showAllocPlaceholder(); updateTopPath();
+}
+
+function selProg(id){
+  ST.programme=id; ST.episode=null; ST.acts=[];
+  renderSidebar(); showAllocContent(); renderEpStrip();
+  document.getElementById('ep-detail').classList.add('hidden');
+  updateTopPath();
+}
+
+function updateTopPath(){
+  const ch=DB.channels.find(c=>c.id===ST.channel);
+  const pr=(DB.programmes[ST.channel]||[]).find(p=>p.id===ST.programme);
+  const ep=ST.episode?DB.episodes[ST.episode]:null;
+  let s='';
+  if(ch) s+=`<i class="ti ti-chevron-right"></i><span>${ch.name}</span>`;
+  if(pr) s+=`<i class="ti ti-chevron-right"></i><span>${pr.name}</span>`;
+  if(ep) s+=`<i class="ti ti-chevron-right"></i><span>${ep.label}</span>`;
+  document.getElementById('top-path').innerHTML=s;
+}
+
+function showAllocPlaceholder(){ document.getElementById('alloc-placeholder').classList.remove('hidden'); document.getElementById('alloc-content').classList.add('hidden'); }
+function showAllocContent(){ document.getElementById('alloc-placeholder').classList.add('hidden'); document.getElementById('alloc-content').classList.remove('hidden'); setTimeout(initEpForm,50); }
+function showAlloc(){   document.getElementById('alloc-panel').classList.remove('hidden'); document.getElementById('analysis-panel').classList.add('hidden'); updateTrace(2); }
+function showAnalysis(){ buildAnalysis(); document.getElementById('alloc-panel').classList.add('hidden'); document.getElementById('analysis-panel').classList.remove('hidden'); updateTrace(3); }
+
+/* ═══════════════════════════════════════════
+   EPISODES
+═══════════════════════════════════════════ */
+// Quick create from the inline form
+function quickCreateEp(){
+  const date = document.getElementById('quick-ep-date').value;
+  const label = document.getElementById('quick-ep-label').value.trim();
+  if(!date){ toast('Please select a broadcast date','ti-alert-triangle'); return; }
+  if(!label){ toast('Please enter a label for this instance','ti-alert-triangle'); return; }
+
+  // check duplicate date+label
+  const existing = Object.values(DB.episodes).find(ep=>
+    ep.channel===ST.channel && ep.programme===ST.programme &&
+    ep.date===date && ep.label===label
+  );
+  if(existing){ toast('This broadcast instance already exists','ti-alert-triangle'); return; }
+
+  const prog = getActiveProg();
+  const wfType = prog?.wfType||'Non-live studio';
+  const indices = WF_SUBSETS[wfType]||WF_SUBSETS['Non-live studio'];
+  const activities = indices.map(i=>({activity:ACT_ALL[i],workers:[]}));
+
+  const id = 'ep_'+Date.now();
+  DB.episodes[id] = {channel:ST.channel, programme:ST.programme, date, label,
+    wfType, status:'draft', activities};
+  saveDB();
+
+  // clear form, update label to suggest next
+  document.getElementById('quick-ep-label').value='';
+
+  renderEpStrip();
+  selEp(id);
+  toast('Broadcast instance created — activities loaded','ti-calendar-plus');
+}
+
+function suggestEpLabel(dateVal){
+  const labelEl=document.getElementById('quick-ep-label');
+  if(!labelEl||labelEl.value)return;
+  if(!dateVal)return;
+  const d=new Date(dateVal);
+  const months=['Yanvar','Fevral','Mart','Aprel','May','İyun','İyul','Avqust','Sentyabr','Oktyabr','Noyabr','Dekabr'];
+  labelEl.value=d.getDate()+' '+months[d.getMonth()]+' buraxılışı';
+}
+
+// Set today's date as default for quick-create form
+function initEpForm(){
+  const el = document.getElementById('quick-ep-date');
+  if(el && !el.value) el.value = new Date().toISOString().split('T')[0];
+  // suggest label from programme name + date
+  const labelEl = document.getElementById('quick-ep-label');
+  if(labelEl && !labelEl.value){
+    const prog = getActiveProg();
+    const dateEl = document.getElementById('quick-ep-date');
+    if(prog && dateEl && dateEl.value){
+      const d = new Date(dateEl.value);
+      const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      labelEl.value = d.getDate()+' '+months[d.getMonth()]+' buraxılışı';
+    }
+  }
+}
+
+function renderEpStrip(){
+  const eps=Object.entries(DB.episodes)
+    .filter(([k,v])=>v.channel===ST.channel&&v.programme===ST.programme)
+    .sort((a,b)=>a[1].date>b[1].date?1:-1);
+  document.getElementById('ep-strip').innerHTML=
+    eps.map(([k,v])=>`<div class="ep-chip${ST.episode===k?' active':''}" onclick="selEp('${k}')">
+      <i class="ti ti-calendar"></i>${v.label}
+    </div>`).join('')+
+    '';  // no new-ep chip here — use the form above
+  const badge = document.getElementById('ep-count-badge');
+  if(badge) badge.textContent = eps.length ? eps.length+' instance'+(eps.length!==1?'s':'') : 'none yet';
+}
+
+function selEp(id){
+  ST.episode=id;
+  const ep=DB.episodes[id];
+  // support both old 'activities' and new 'planActivities'/'actualActivities'
+  ST.planActs   = ep.planActivities   ? JSON.parse(JSON.stringify(ep.planActivities))   :
+                  ep.activities       ? JSON.parse(JSON.stringify(ep.activities))        : [];
+  ST.actualActs = ep.actualActivities ? JSON.parse(JSON.stringify(ep.actualActivities)) : [];
+  ST.acts = ST.planActs; // legacy compat
+  ST.paTab = 'plan';
+  renderEpStrip();
+  renderPAActs();
+  renderEpMetrics();
+  document.getElementById('ep-detail').classList.remove('hidden');
+  showAlloc();
+  setPATab('plan');
+  const hasAny = ST.planActs.length>0||ST.actualActs.length>0;
+  updateTrace(hasAny?2:1);
+  document.getElementById('ep-status-badge').innerHTML=statusBadge(ep.status);
+  updateTopPath();
+}
+
+/* ═══════════════════════════════════════════
+   TRACE STEPPER
+═══════════════════════════════════════════ */
+function updateTrace(cur){
+  const steps=document.querySelectorAll('.tstep');
+  steps.forEach((s,i)=>{ s.classList.remove('done','active'); if(i<cur)s.classList.add('done'); else if(i===cur)s.classList.add('active'); });
+}
+function traceGo(n){ updateTrace(n); if(n===3)showAnalysis(); if(n===4)setPage('payroll'); }
+
+/* ═══════════════════════════════════════════
+   EPISODE METRICS
+═══════════════════════════════════════════ */
+function sumActsHours(acts){
+  return acts.reduce((s,a)=>s+a.workers.reduce((x,w)=>x+(parseFloat(w.hours)||0),0),0);
+}
+function sumActsPeople(acts){
+  const s=new Set(); acts.forEach(a=>a.workers.forEach(w=>{if(w.wid)s.add(w.wid);})); return s.size;
+}
+function renderEpMetrics(){
+  const planH=sumActsHours(ST.planActs);
+  const actualH=sumActsHours(ST.actualActs);
+  const varH=actualH-planH;
+  const varPct=planH>0?Math.round((varH/planH)*100):0;
+  const varCls=varH>0?'m-danger':varH<0?'m-ok':'';
+  const varSign=varH>0?'+':'';
+  const ep=DB.episodes[ST.episode];
+  const pplSet=new Set();
+  ST.planActs.forEach(a=>a.workers.forEach(w=>{if(w.wid)pplSet.add(w.wid);}));
+  const cost=planH>0?[...pplSet].reduce((s,wid)=>{
+    const h=ST.planActs.reduce((x,a)=>x+a.workers.filter(w=>w.wid===wid).reduce((y,w)=>y+(parseFloat(w.hours)||0),0),0);
+    return s+h*workerRate(wid);
+  },0):0;
+  document.getElementById('ep-metrics').innerHTML=`
+    <div class="metric m-blue"><div class="metric-val">${ep?.date||'—'}</div><div class="metric-lbl">Date</div></div>
+    <div class="metric"><div class="metric-val">${ST.planActs.length}</div><div class="metric-lbl">Activities</div></div>
+    <div class="metric"><div class="metric-val" style="color:var(--accent)">${planH.toFixed(1)}h</div><div class="metric-lbl">Plan total</div></div>
+    <div class="metric"><div class="metric-val" style="color:var(--success)">${actualH>0?actualH.toFixed(1)+'h':'—'}</div><div class="metric-lbl">Actual total</div></div>
+    <div class="metric ${varCls}"><div class="metric-val">${actualH>0?varSign+varH.toFixed(1)+'h ('+varSign+varPct+'%)':'—'}</div><div class="metric-lbl">Variance</div></div>
+    <div class="metric m-purple"><div class="metric-val">${cost>0?Math.round(cost)+' AZN':'—'}</div><div class="metric-lbl">Est. plan cost</div></div>`;
+}
+
+/* ═══════════════════════════════════════════
+   ACTIVITY BLOCKS
+═══════════════════════════════════════════ */
+function renderPAActs(){
+  const subset=getActSubset();
+  // Plan
+  const planWrap=document.getElementById('plan-acts-wrap');
+  if(planWrap) planWrap.innerHTML=ST.planActs.map((a,ai)=>renderActBlock(a,ai,subset,'plan')).join('');
+  // Actual
+  const actualWrap=document.getElementById('actual-acts-wrap');
+  if(actualWrap) actualWrap.innerHTML=ST.actualActs.map((a,ai)=>renderActBlock(a,ai,subset,'actual')).join('');
+  // Variance
+  if(ST.paTab==='variance') renderVarianceView();
+}
+// legacy alias
+function renderActs(){ renderPAActs(); }
+
+function renderActBlock(act,ai,subset,mode){
+  mode=mode||ST.paTab||'plan';
+  const rows=act.workers.map((w,wi)=>renderWR(act,ai,w,wi,mode)).join('');
+  const actOpts=subset.map(a=>`<option${act.activity===a?' selected':''}>${a}</option>`).join('');
+  const totalH=act.workers.reduce((s,w)=>s+(parseFloat(w.hours)||0),0);
+  const isPlan=mode==='plan';
+  const hdrColor=isPlan?'var(--accent-light)':'var(--success-light)';
+  const rtPill=act.workers.length?`<span class="act-badge ${isPlan?'pill-blue pill':'pill-ok pill'}">${act.workers.length}p · ${totalH.toFixed(1)}h</span>`:'';
+  return `<div class="act-block">
+    <div class="act-hdr" style="background:${hdrColor}">
+      <div class="act-num" style="background:${isPlan?'var(--accent)':'var(--success)'}">${ai+1}</div>
+      <div class="act-name">${act.activity}</div>
+      ${rtPill}
+      <select style="font-size:12px;width:auto;border:none;background:none;color:var(--text2);cursor:pointer"
+        onchange="getActsArr('${mode}')[${ai}].activity=this.value;renderPAActs()" title="Change activity">${actOpts}</select>
+      <button class="icon-btn" onclick="removeAct(${ai},'${mode}')"><i class="ti ti-trash"></i></button>
+    </div>
+    <div class="act-body">
+      <div class="wr wr-hdr">
+        <span>Person</span><span>Position / Role</span><span>Resource type</span><span>Department</span><span>Function</span>
+        <span>Hours</span><span>Month cap.</span><span>Util.</span><span></span>
+      </div>
+      ${rows}
+      <button class="add-wbtn" onclick="addWR(${ai},'${mode}')"><i class="ti ti-user-plus"></i>Add person</button>
+    </div>
+  </div>`;
+}
+
+// Return plan or actual acts array
+function getActsArr(mode){ return mode==='actual'?ST.actualActs:ST.planActs; }
+
+function renderWR(act,ai,w,wi,mode){
+  const used=w.wid?workerUsed(w.wid,ST.episode):0;
+  const h=parseFloat(w.hours)||0;
+  const total=used+h;
+  const plan=w.wid?workerPlan(w.wid):160;
+  const pct=Math.min(100,Math.round(total/plan*100));
+  const rem=Math.max(0,plan-total);
+  const cls=pct>=100?'cap-over':pct>=80?'cap-warn':'cap-ok';
+  const pc=pct>=100?'pill-over':pct>=80?'pill-warn':'pill-ok';
+  mode=mode||'plan';
+  const md=`'${mode}'`;
+  const wkOpts=`<option value="">— select person —</option>`+
+    Object.values(DB.workers).map(wk=>`<option value="${wk.id}"${w.wid===wk.id?' selected':''}>${wk.name}</option>`).join('');
+  const rtOpts=RES_TYPES.map(r=>`<option${w.resType===r?' selected':''}>${r}</option>`).join('');
+  const dOpts=DEPARTMENTS.map(d=>`<option${w.dept===d?' selected':''}>${d}</option>`).join('');
+  const fOpts=FUNCTIONS.map(f=>`<option${w.fn===f?' selected':''}>${f}</option>`).join('');
+  const invalid=h<=0?'class="invalid"':'';
+  const posOpts=POSITIONS.map(p=>`<option${w.position===p?' selected':''}>${p}</option>`).join('');
+  return `<div class="wr">
+    <div><select onchange="selW(${ai},${wi},this.value,${md})" style="width:100%">${wkOpts}</select></div>
+    <div><select onchange="getActsArr(${md})[${ai}].workers[${wi}].position=this.value" style="width:100%">${posOpts}</select></div>
+    <div><select onchange="getActsArr(${md})[${ai}].workers[${wi}].resType=this.value" style="width:100%">${rtOpts}</select></div>
+    <div><select onchange="getActsArr(${md})[${ai}].workers[${wi}].dept=this.value" style="width:100%">${dOpts}</select></div>
+    <div><select onchange="getActsArr(${md})[${ai}].workers[${wi}].fn=this.value" style="width:100%">${fOpts}</select></div>
+    <div><input type="number" min="0" max="24" step="0.5" value="${h}" ${invalid}
+      onchange="updH(${ai},${wi},this.value,${md})" oninput="updH(${ai},${wi},this.value,${md})"></div>
+    <div class="cap-wrap">
+      <div class="cap-bar"><div class="cap-fill ${cls}" style="width:${pct}%"></div></div>
+      <div class="cap-txt">${rem.toFixed(1)}h free · ${pct}% used</div>
+    </div>
+    <div><span class="pill ${pc}">${pct}%</span></div>
+    <div><button class="icon-btn" onclick="removeWR(${ai},${wi},${md})"><i class="ti ti-x"></i></button></div>
+  </div>`;
+}
+
+function selW(ai,wi,wid,mode){
+  mode=mode||'plan';
+  const arr=getActsArr(mode);
+  arr[ai].workers[wi].wid=wid||null;
+  if(wid&&DB.workers[wid]){
+    const wk=DB.workers[wid];
+    arr[ai].workers[wi].position=wk.position||POSITIONS[0];
+    arr[ai].workers[wi].resType=wk.resType||RES_TYPES[0];
+    arr[ai].workers[wi].dept=wk.dept||DEPARTMENTS[0];
+    arr[ai].workers[wi].fn=wk.fn||FUNCTIONS[0];
+  }
+  renderPAActs(); renderEpMetrics();
+}
+function updH(ai,wi,v,mode){
+  mode=mode||'plan';
+  getActsArr(mode)[ai].workers[wi].hours=parseFloat(v)||0;
+  renderEpMetrics();
+  if(ST.paTab==='variance') renderVarianceView();
+}
+function addWR(ai,mode){
+  mode=mode||'plan';
+  getActsArr(mode)[ai].workers.push({wid:null,position:POSITIONS[0],resType:RES_TYPES[0],dept:DEPARTMENTS[0],fn:FUNCTIONS[0],hours:2});
+  renderPAActs();
+}
+function removeWR(ai,wi,mode){
+  mode=mode||'plan';
+  getActsArr(mode)[ai].workers.splice(wi,1);
+  renderPAActs(); renderEpMetrics();
+}
+function addAct(mode){
+  mode=mode||ST.paTab||'plan';
+  const arr=getActsArr(mode);
+  const subset=getActSubset();
+  const used=arr.map(a=>a.activity);
+  const next=subset.find(a=>!used.includes(a))||subset[0];
+  arr.push({activity:next,workers:[]});
+  renderPAActs(); renderEpMetrics();
+}
+function removeAct(i,mode){
+  mode=mode||ST.paTab||'plan';
+  getActsArr(mode).splice(i,1);
+  renderPAActs(); renderEpMetrics();
+}
+function setPATab(tab){
+  ST.paTab=tab;
+  ['plan','actual','variance'].forEach(t=>{
+    const btn=document.getElementById('pa-tab-'+t);
+    const view=document.getElementById('pa-'+t+'-view');
+    if(btn){
+      btn.classList.remove('plan-active','actual-active');
+      if(t===tab){ btn.classList.add(t==='actual'?'actual-active':'plan-active'); }
+    }
+    if(view) view.classList.toggle('hidden', t!==tab);
+  });
+  if(tab==='variance') renderVarianceView();
+}
+
+function saveEp(){
+  if(!ST.episode)return;
+  const incPlan=ST.planActs.some(a=>a.workers.some(w=>!(parseFloat(w.hours)>0)));
+  const incActual=ST.actualActs.some(a=>a.workers.some(w=>!(parseFloat(w.hours)>0)));
+  if(incPlan||incActual){ toast('Warning: some rows have 0 hours','ti-alert-triangle'); }
+  DB.episodes[ST.episode].planActivities=JSON.parse(JSON.stringify(ST.planActs));
+  DB.episodes[ST.episode].actualActivities=JSON.parse(JSON.stringify(ST.actualActs));
+  DB.episodes[ST.episode].activities=JSON.parse(JSON.stringify(ST.planActs)); // legacy compat
+  DB.episodes[ST.episode].status=ST.actualActs.length>0?'saved':'draft';
+  saveDB(); updateTrace(ST.actualActs.length>0?3:2); renderEpStrip();
+  document.getElementById('ep-status-badge').innerHTML=statusBadge(DB.episodes[ST.episode].status);
+  toast('Episode saved','ti-check');
+}
+
+/* ═══════════════════════════════════════════
+   ANALYSIS VIEW
+═══════════════════════════════════════════ */
+function renderVarianceView(){
+  const planH=sumActsHours(ST.planActs);
+  const actualH=sumActsHours(ST.actualActs);
+
+  if(!ST.planActs.length){
+    document.getElementById('variance-content').innerHTML='<div class="empty-state"><i class="ti ti-clipboard-list"></i><p>No plan entered yet. Switch to the Plan tab and add activities.</p></div>';
+    return;
+  }
+
+  // Build activity-level variance
+  const actMap={};
+  ST.planActs.forEach(a=>{
+    if(!actMap[a.activity])actMap[a.activity]={plan:0,actual:0,planPpl:new Set(),actualPpl:new Set()};
+    actMap[a.activity].plan+=a.workers.reduce((s,w)=>s+(parseFloat(w.hours)||0),0);
+    a.workers.forEach(w=>{if(w.wid)actMap[a.activity].planPpl.add(w.wid);});
+  });
+  ST.actualActs.forEach(a=>{
+    if(!actMap[a.activity])actMap[a.activity]={plan:0,actual:0,planPpl:new Set(),actualPpl:new Set()};
+    actMap[a.activity].actual+=a.workers.reduce((s,w)=>s+(parseFloat(w.hours)||0),0);
+    a.workers.forEach(w=>{if(w.wid)actMap[a.activity].actualPpl.add(w.wid);});
+  });
+
+  const totalVar=actualH-planH;
+  const totalVarPct=planH>0?Math.round((totalVar/planH)*100):0;
+  const varSign=v=>v>0?'+':'';
+  const varCls=v=>v>0?'var-pos':v<0?'var-neg':'var-zero';
+  const pillV=v=>v===0?'pill-gray':v>0?'pill-var-over':'pill-var-ok';
+
+  // Summary metrics
+  const sumHtml=`<div class="metrics m4" style="margin-bottom:.875rem">
+    <div class="metric"><div class="metric-val" style="color:var(--accent)">${planH.toFixed(1)}h</div><div class="metric-lbl">Plan total</div></div>
+    <div class="metric"><div class="metric-val" style="color:var(--success)">${actualH>0?actualH.toFixed(1)+'h':'No actual'}</div><div class="metric-lbl">Actual total</div></div>
+    <div class="metric ${totalVar>0?'m-danger':totalVar<0?'m-ok':''}">
+      <div class="metric-val">${actualH>0?varSign(totalVar)+totalVar.toFixed(1)+'h':'—'}</div>
+      <div class="metric-lbl">Variance (hrs)</div></div>
+    <div class="metric ${totalVar>0?'m-danger':totalVar<0?'m-ok':''}">
+      <div class="metric-val">${actualH>0?varSign(totalVarPct)+totalVarPct+'%':'—'}</div>
+      <div class="metric-lbl">Variance (%)</div></div>
+  </div>`;
+
+  // Activity breakdown table
+  const actRows=Object.entries(actMap).map(([act,d])=>{
+    const v=d.actual>0?d.actual-d.plan:null;
+    const vPct=d.plan>0&&v!==null?Math.round((v/d.plan)*100):null;
+    const cls=v===null?'':v>0?'over':'under';
+    return `<div class="pva-row ${cls}" style="grid-template-columns:1.8fr 80px 80px 90px 90px">
+      <div class="fw-600">${act}</div>
+      <div style="color:var(--accent)">${d.plan.toFixed(1)}h</div>
+      <div style="color:var(--success)">${d.actual>0?d.actual.toFixed(1)+'h':'—'}</div>
+      <div class="${varCls(v||0)}">${v!==null?varSign(v)+v.toFixed(1)+'h':'—'}</div>
+      <div>${v!==null?`<span class="pill ${pillV(v)}">${varSign(vPct||0)+(vPct||0)+'%'}</span>`:'—'}</div>
+    </div>`;
+  }).join('');
+
+  // Person-level variance
+  const pplMap={};
+  ST.planActs.forEach(a=>a.workers.forEach(w=>{
+    if(!w.wid)return;
+    if(!pplMap[w.wid])pplMap[w.wid]={plan:0,actual:0};
+    pplMap[w.wid].plan+=parseFloat(w.hours)||0;
+  }));
+  ST.actualActs.forEach(a=>a.workers.forEach(w=>{
+    if(!w.wid)return;
+    if(!pplMap[w.wid])pplMap[w.wid]={plan:0,actual:0};
+    pplMap[w.wid].actual+=parseFloat(w.hours)||0;
+  }));
+
+  const pplRows=Object.entries(pplMap).map(([wid,d])=>{
+    const wk=DB.workers[wid]; if(!wk)return '';
+    const v=d.actual>0?d.actual-d.plan:null;
+    const vPct=d.plan>0&&v!==null?Math.round((v/d.plan)*100):null;
+    const cls=v===null?'':v>0?'over':'under';
+    const rtCls=wk.resType==='External personnel'?'pill-ext':'pill-gray';
+    return `<div class="pva-row ${cls}" style="grid-template-columns:160px 120px 80px 80px 90px 90px">
+      <div class="fw-600">${wk.name}</div>
+      <div><span class="pill ${rtCls}">${wk.position||wk.resType||'—'}</span></div>
+      <div style="color:var(--accent)">${d.plan.toFixed(1)}h</div>
+      <div style="color:var(--success)">${d.actual>0?d.actual.toFixed(1)+'h':'—'}</div>
+      <div class="${varCls(v||0)}">${v!==null?varSign(v)+v.toFixed(1)+'h':'—'}</div>
+      <div>${v!==null?`<span class="pill ${pillV(v)}">${varSign(vPct||0)+(vPct||0)+'%'}</span>`:'—'}</div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('variance-content').innerHTML=`
+    ${sumHtml}
+    <div class="card" style="padding:0;overflow:hidden;margin-bottom:.875rem">
+      <div style="padding:.5rem .875rem;background:var(--surface2);border-bottom:1px solid var(--border);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--text2);display:flex;align-items:center;gap:6px">
+        <i class="ti ti-list-check" style="color:var(--accent)"></i>By activity
+      </div>
+      <div class="pva-row hdr" style="grid-template-columns:1.8fr 80px 80px 90px 90px">
+        <div>Activity</div><div>Plan</div><div>Actual</div><div>Variance</div><div>%</div>
+      </div>
+      ${actRows}
+      <div class="pva-row tot" style="grid-template-columns:1.8fr 80px 80px 90px 90px">
+        <div>TOTAL</div>
+        <div>${planH.toFixed(1)}h</div>
+        <div>${actualH>0?actualH.toFixed(1)+'h':'—'}</div>
+        <div>${actualH>0?varSign(totalVar)+totalVar.toFixed(1)+'h':'—'}</div>
+        <div>${actualH>0?`<span class="pill ${pillV(totalVar)}">${varSign(totalVarPct)+totalVarPct+'%'}</span>`:'—'}</div>
+      </div>
+    </div>
+    <div class="card" style="padding:0;overflow:hidden">
+      <div style="padding:.5rem .875rem;background:var(--surface2);border-bottom:1px solid var(--border);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--text2);display:flex;align-items:center;gap:6px">
+        <i class="ti ti-users" style="color:var(--accent)"></i>By person
+      </div>
+      <div class="pva-row hdr" style="grid-template-columns:160px 120px 80px 80px 90px 90px">
+        <div>Name</div><div>Position</div><div>Plan</div><div>Actual</div><div>Variance</div><div>%</div>
+      </div>
+      ${pplRows||'<div style="padding:1rem;color:var(--text3);text-align:center">No workers assigned</div>'}
+    </div>`;
+}
+
+function buildAnalysis(){
+  let allocH=0; const pplMap={},deptMap={},actMap={};
+  ST.acts.forEach(a=>{
+    const aH=a.workers.reduce((s,w)=>s+(parseFloat(w.hours)||0),0);
+    actMap[a.activity]=(actMap[a.activity]||0)+aH;
+    a.workers.forEach(w=>{
+      const h=parseFloat(w.hours)||0; allocH+=h;
+      if(w.wid){ if(!pplMap[w.wid])pplMap[w.wid]={h:0,dept:w.dept,fn:w.fn,resType:w.resType}; pplMap[w.wid].h+=h; }
+      const d=w.dept||'—'; if(!deptMap[d])deptMap[d]={h:0}; deptMap[d].h+=h;
+    });
+  });
+  const pplSet=new Set(Object.keys(pplMap));
+  let totPlan=0,totUsedAll=0;
+  pplSet.forEach(wid=>{ totPlan+=workerPlan(wid); totUsedAll+=workerUsed(wid,null); });
+  const freeH=Math.max(0,totPlan-totUsedAll);
+  const unallocH=Math.max(0,totPlan-totUsedAll-allocH);
+  const utilPct=totPlan>0?Math.round((totUsedAll/totPlan)*100):0;
+  const totCost=Object.entries(pplMap).reduce((s,[wid,d])=>s+d.h*workerRate(wid),0);
+
+  document.getElementById('sum-metrics').innerHTML=`
+    <div class="metric m-ok"><div class="metric-val">${allocH.toFixed(1)}h</div><div class="metric-lbl">Utilised</div></div>
+    <div class="metric m-warn"><div class="metric-val">${freeH.toFixed(1)}h</div><div class="metric-lbl">Free / non-productive</div></div>
+    <div class="metric m-danger"><div class="metric-val">${unallocH.toFixed(1)}h</div><div class="metric-lbl">Unallocated</div></div>
+    <div class="metric"><div class="metric-val">${utilPct}%</div><div class="metric-lbl">Utilisation</div></div>
+    <div class="metric m-purple"><div class="metric-val">${totCost>0?Math.round(totCost)+' AZN':'—'}</div><div class="metric-lbl">Est. cost</div></div>`;
+
+  // by person
+  const pRows=Object.entries(pplMap).map(([wid,d])=>{
+    const wk=DB.workers[wid]; if(!wk)return '';
+    const used=workerUsed(wid,null),plan=workerPlan(wid),free=Math.max(0,plan-used),pct=Math.min(100,Math.round(used/plan*100));
+    const pc=pct>=100?'pill-over':pct>=80?'pill-warn':'pill-ok';
+    const cost=d.h*workerRate(wid);
+    const rtCls=d.resType==='External personnel'?'pill-ext':'pill-gray';
+    return `<tr><td class="fw-600">${wk.name}</td>
+      <td class="text-muted">${wk.position||'—'}</td>
+      <td><span class="pill ${rtCls}">${d.resType||'Employee'}</span></td>
+      <td>${d.dept||'—'}</td><td>${d.fn||'—'}</td>
+      <td>${d.h.toFixed(1)}h</td>
+      <td>${used.toFixed(1)}/${plan}h</td>
+      <td><span class="pill ${pc}">${free.toFixed(1)}h free</span></td>
+      <td>${cost>0?cost.toFixed(0)+' AZN':'—'}</td></tr>`;
+  }).join('');
+  document.getElementById('sum-person').innerHTML=`<table class="dtbl compact"><thead><tr><th>Name</th><th>Position</th><th>Resource type</th><th>Dept</th><th>Function</th><th>Ep hrs</th><th>Monthly used/plan</th><th>Free cap.</th><th>Cost</th></tr></thead><tbody>${pRows||'<tr><td colspan="8" style="color:var(--text3);text-align:center">No workers</td></tr>'}</tbody></table>`;
+
+  // by dept
+  const dRows=Object.entries(deptMap).sort((a,b)=>b[1].h-a[1].h).map(([d,v])=>`
+    <tr><td class="fw-600">${d}</td><td>${v.h.toFixed(1)}h</td>
+    <td><div style="display:flex;align-items:center;gap:7px"><div class="util-bar"><div class="util-fill cap-ok" style="width:${allocH>0?Math.min(100,Math.round(v.h/allocH*100)):0}%"></div></div><span class="text-sm">${allocH>0?Math.round(v.h/allocH*100):0}%</span></div></td></tr>`).join('');
+  document.getElementById('sum-dept').innerHTML=`<table class="dtbl compact"><thead><tr><th>Department</th><th>Hours</th><th>Share</th></tr></thead><tbody>${dRows}</tbody></table>`;
+
+  // by activity
+  const aRows=Object.entries(actMap).sort((a,b)=>b[1]-a[1]).map(([act,h])=>`
+    <tr><td>${act}</td><td>${h.toFixed(1)}h</td><td>${allocH>0?Math.round(h/allocH*100):0}%</td></tr>`).join('');
+  document.getElementById('sum-act').innerHTML=`<table class="dtbl compact"><thead><tr><th>Activity</th><th>Hours</th><th>%</th></tr></thead><tbody>${aRows}</tbody></table>`;
+}
+
+/* ═══════════════════════════════════════════
+   REPORTS PAGE — 3 sub-tabs
+═══════════════════════════════════════════ */
+let activeRepTab='pva';
+function showRepTab(tab){
+  activeRepTab=tab;
+  ['alloc','util','time','pva'].forEach(t=>{
+    document.getElementById('rep-'+t+'-view').classList.toggle('hidden',t!==tab);
+    const btn=document.getElementById('rtab-'+t);
+    btn.style.background=t===tab?'var(--accent)':'';
+    btn.style.color=t===tab?'#fff':'';
+    btn.style.borderColor=t===tab?'var(--accent)':'';
+  });
+  renderReports();
+}
+
+function populateRepFilters(){
+  const cs=document.getElementById('rep-ch');
+  const ps=document.getElementById('rep-prog');
+  cs.innerHTML='<option value="">All channels</option>'+DB.channels.map(c=>`<option value="${c.id}">${c.name}</option>`).join('');
+  document.getElementById('rep-month-lbl').textContent=fmtMonth(getMonth());
+}
+function onRepChChange(){
+  const cid=document.getElementById('rep-ch').value;
+  const ps=document.getElementById('rep-prog');
+  ps.innerHTML='<option value="">All programmes</option>';
+  if(cid) ps.innerHTML+=(DB.programmes[cid]||[]).map(p=>`<option value="${p.id}">${p.name}</option>`).join('');
+  renderReports();
+}
+
+function renderReports(){
+  if(activeRepTab==='alloc') renderDrillDown();
+  if(activeRepTab==='util')  renderUtilView();
+  if(activeRepTab==='time')  renderTimeView();
+  if(activeRepTab==='pva')   renderPVAReport();
+}
+
+// ── REPORT 1: Operational allocation drill-down (channel→programme→episode)
+function renderDrillDown(){
+  const fch=document.getElementById('rep-ch').value;
+  const fpr=document.getElementById('rep-prog').value;
+  const m=getMonth();
+
+  const channels=fch?DB.channels.filter(c=>c.id===fch):DB.channels;
+  let html='';
+
+  channels.forEach(ch=>{
+    const progs=fpr?(DB.programmes[ch.id]||[]).filter(p=>p.id===fpr):(DB.programmes[ch.id]||[]);
+    if(!progs.length)return;
+
+    let chTotH=0,chTotCost=0,chPpl=new Set();
+    let progsHtml='';
+
+    progs.forEach(pr=>{
+      const eps=Object.entries(DB.episodes).filter(([k,ep])=>ep.channel===ch.id&&ep.programme===pr.id&&ep.date&&ep.date.startsWith(m));
+      if(!eps.length)return;
+
+      let prTotH=0,prTotCost=0,prPpl=new Set();
+      const epRows=eps.sort((a,b)=>a[1].date>b[1].date?1:-1).map(([k,ep])=>{
+        let h=0,cost=0; const ppl=new Set();
+        (ep.activities||[]).forEach(a=>a.workers.forEach(w=>{ h+=parseFloat(w.hours)||0; if(w.wid){ppl.add(w.wid);cost+=parseFloat(w.hours||0)*workerRate(w.wid);} }));
+        prTotH+=h; prTotCost+=cost; ppl.forEach(p=>prPpl.add(p));
+        return `<div class="drill-ep-row"><div>${ep.label} <span class="text-muted">${ep.date}</span> ${statusBadge(ep.status)}</div><div>${h.toFixed(1)}h</div><div>${ppl.size}</div><div>${cost>0?Math.round(cost)+' AZN':'—'}</div><div>${(ep.activities||[]).length}</div><div><button class="btn btn-sm" onclick="jumpToEp('${ch.id}','${pr.id}','${k}')"><i class="ti ti-arrow-right"></i></button></div></div>`;
+      }).join('');
+
+      if(!epRows)return;
+      chTotH+=prTotH; chTotCost+=prTotCost; prPpl.forEach(p=>chPpl.add(p));
+
+      progsHtml+=`<div class="drill-prog">
+        <div class="drill-prog-hdr"><i class="ti ti-player-play" style="font-size:12px"></i>${pr.name} <span class="text-muted text-sm" style="font-weight:400">${pr.type}</span><span class="pill pill-blue" style="margin-left:auto">${eps.length}ep · ${prTotH.toFixed(1)}h</span></div>
+        <div class="drill-ep-row hdr"><div>Episode</div><div>Hours</div><div>People</div><div>Cost</div><div>Activities</div><div></div></div>
+        ${epRows}
+        <div class="drill-ep-row drill-tot"><div>Programme total</div><div>${prTotH.toFixed(1)}h</div><div>${prPpl.size}</div><div>${prTotCost>0?Math.round(prTotCost)+' AZN':'—'}</div><div></div><div></div></div>
+      </div>`;
+    });
+
+    if(!progsHtml)return;
+    html+=`<div class="drill-ch">
+      <div class="drill-ch-hdr"><div class="ch-dot" style="background:${CH_COLORS[ch.id]||'#888'};margin-right:4px"></div>${ch.name}<span class="pill pill-blue" style="margin-left:auto;background:rgba(255,255,255,.2);color:#fff;border:none">${chTotH.toFixed(1)}h total · ${chPpl.size} people</span></div>
+      ${progsHtml}
+    </div>`;
+  });
+
+  document.getElementById('drill-content').innerHTML=html||'<div class="empty-state"><i class="ti ti-chart-bar"></i><p>No episodes in '+fmtMonth(m)+'.</p></div>';
+}
+
+// ── REPORT 2: Utilisation (individual & team)
+function renderUtilView(){
+  const m=getMonth();
+  const fch=document.getElementById('rep-ch').value;
+  const fpr=document.getElementById('rep-prog').value;
+  const workers=Object.values(DB.workers);
+  if(!workers.length){ document.getElementById('util-content').innerHTML='<div class="empty-state"><i class="ti ti-users"></i><p>No staff in roster.</p></div>'; return; }
+
+  let totPlan=0,totUsed=0,totCost=0;
+  const rows=workers.map(w=>{
+    let usedH=0;
+    Object.entries(DB.episodes).forEach(([k,ep])=>{
+      if(fch&&ep.channel!==fch)return;
+      if(fpr&&ep.programme!==fpr)return;
+      if(!ep.date||!ep.date.startsWith(m))return;
+      (ep.activities||[]).forEach(a=>a.workers.forEach(wr=>{ if(wr.wid===w.id)usedH+=parseFloat(wr.hours)||0; }));
+    });
+    const plan=w.plan||160,free=Math.max(0,plan-usedH),pct=Math.min(100,Math.round(usedH/plan*100));
+    const barC=pct>=100?'#c0392b':pct>=80?'#c47d0a':'#1a8f68';
+    const pc=pct>=100?'pill-over':pct>=80?'pill-warn':'pill-ok';
+    const cost=usedH*(parseFloat(w.rate)||0);
+    totPlan+=plan; totUsed+=usedH; totCost+=cost;
+    const rtCls=w.resType==='External personnel'?'pill-ext':'pill-gray';
+    return `<tr><td class="fw-600">${w.name}</td>
+      <td class="text-muted">${w.position||'—'}</td>
+      <td><span class="pill ${rtCls}">${w.resType||'Employee'}</span></td>
+      <td>${w.dept||'—'}</td>
+      <td>${plan}h</td>
+      <td><span class="pill pill-ok">${usedH.toFixed(1)}h</span></td>
+      <td><span class="pill ${usedH>0?'pill-warn':'pill-gray'}">${free.toFixed(1)}h</span></td>
+      <td><div style="display:flex;align-items:center;gap:7px"><div class="util-bar"><div class="util-fill" style="width:${pct}%;background:${barC}"></div></div><span class="text-sm fw-600">${pct}%</span></div></td>
+      <td>${cost>0?Math.round(cost)+' AZN':'—'}</td></tr>`;
+  }).join('');
+
+  const totFree=Math.max(0,totPlan-totUsed),totPct=totPlan>0?Math.round(totUsed/totPlan*100):0;
+  document.getElementById('util-content').innerHTML=`
+    <div class="metrics m4" style="margin-bottom:.875rem">
+      <div class="metric m-ok"><div class="metric-val">${totUsed.toFixed(1)}h</div><div class="metric-lbl">Total utilised</div></div>
+      <div class="metric m-warn"><div class="metric-val">${totFree.toFixed(1)}h</div><div class="metric-lbl">Free / non-productive</div></div>
+      <div class="metric"><div class="metric-val">${totPct}%</div><div class="metric-lbl">Utilisation rate</div></div>
+      <div class="metric m-purple"><div class="metric-val">${totCost>0?Math.round(totCost)+' AZN':'—'}</div><div class="metric-lbl">Est. cost</div></div>
+    </div>
+    <div class="card" style="padding:0;overflow:hidden">
+      <table class="dtbl compact"><thead><tr><th>Name</th><th>Position</th><th>Resource type</th><th>Dept</th><th>Plan</th><th>Utilised</th><th>Free</th><th>Utilisation</th><th>Cost</th></tr></thead>
+      <tbody>${rows}</tbody>
+      <tfoot><tr><td colspan="4">TOTAL</td><td>${totPlan}h</td><td>${totUsed.toFixed(1)}h</td><td>${totFree.toFixed(1)}h</td><td>${totPct}%</td><td>${totCost>0?Math.round(totCost)+' AZN':'—'}</td></tr></tfoot>
+      </table>
+    </div>`;
+}
+
+// ── REPORT 3: Programme time consumption by channel→programme→episode→activity
+function renderTimeView(){
+  const m=getMonth();
+  const fch=document.getElementById('rep-ch').value;
+  const fpr=document.getElementById('rep-prog').value;
+  const channels=fch?DB.channels.filter(c=>c.id===fch):DB.channels;
+  let html='';
+
+  channels.forEach(ch=>{
+    const progs=fpr?(DB.programmes[ch.id]||[]).filter(p=>p.id===fpr):(DB.programmes[ch.id]||[]);
+    progs.forEach(pr=>{
+      const eps=Object.entries(DB.episodes).filter(([k,ep])=>ep.channel===ch.id&&ep.programme===pr.id&&ep.date&&ep.date.startsWith(m));
+      if(!eps.length)return;
+      // aggregate activity hours across all episodes
+      const actTot={};
+      eps.forEach(([k,ep])=>(ep.activities||[]).forEach(a=>{ actTot[a.activity]=(actTot[a.activity]||0)+a.workers.reduce((s,w)=>s+(parseFloat(w.hours)||0),0); }));
+      const totH=Object.values(actTot).reduce((s,h)=>s+h,0);
+      const aRows=Object.entries(actTot).sort((a,b)=>b[1]-a[1]).map(([act,h])=>`
+        <tr><td>${act}</td><td>${h.toFixed(1)}h</td><td>${totH>0?Math.round(h/totH*100):0}%</td>
+        <td><div style="display:flex;align-items:center;gap:7px"><div class="util-bar"><div class="util-fill cap-ok" style="width:${totH>0?Math.min(100,Math.round(h/totH*100)):0}%"></div></div></div></td></tr>`).join('');
+      html+=`<div class="card" style="padding:0;overflow:hidden;margin-bottom:.875rem">
+        <div style="padding:.55rem .875rem;background:var(--surface2);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px">
+          <div class="ch-dot" style="background:${CH_COLORS[ch.id]||'#888'}"></div>
+          <span class="fw-600">${ch.name}</span><i class="ti ti-chevron-right" style="font-size:11px;color:var(--text3)"></i>
+          <span class="fw-600">${pr.name}</span><span class="text-muted text-sm">${pr.type}</span>
+          <span class="pill pill-blue" style="margin-left:auto">${eps.length} episodes · ${totH.toFixed(1)}h</span>
+        </div>
+        <table class="dtbl compact"><thead><tr><th>Activity</th><th>Total hours</th><th>%</th><th>Share</th></tr></thead><tbody>${aRows}</tbody>
+        <tfoot><tr><td>TOTAL</td><td>${totH.toFixed(1)}h</td><td>100%</td><td></td></tr></tfoot></table>
+      </div>`;
+    });
+  });
+  document.getElementById('time-content').innerHTML=html||'<div class="empty-state"><i class="ti ti-clock"></i><p>No data.</p></div>';
+}
+
+function renderPVAReport(){
+  const m=getMonth();
+  const fch=document.getElementById('rep-ch').value;
+  const fpr=document.getElementById('rep-prog').value;
+  const varSign=v=>v>0?'+':'';
+  const varCls=v=>v>0?'var-pos':v<0?'var-neg':'var-zero';
+  const pillV=v=>v===0?'pill-gray':v>0?'pill-var-over':'pill-var-ok';
+
+  function epPVA(ep){
+    const planActs=ep.planActivities||ep.activities||[];
+    const actualActs=ep.actualActivities||[];
+    const planH=planActs.reduce((s,a)=>s+a.workers.reduce((x,w)=>x+(parseFloat(w.hours)||0),0),0);
+    const actualH=actualActs.reduce((s,a)=>s+a.workers.reduce((x,w)=>x+(parseFloat(w.hours)||0),0),0);
+    return {planH,actualH,hasActual:actualH>0};
+  }
+
+  const channels=fch?DB.channels.filter(c=>c.id===fch):DB.channels;
+  let html='';
+  let grandPlan=0,grandActual=0;
+
+  channels.forEach(ch=>{
+    const progs=fpr?(DB.programmes[ch.id]||[]).filter(p=>p.id===fpr):(DB.programmes[ch.id]||[]);
+    let chPlan=0,chActual=0;
+    let progsHtml='';
+
+    progs.forEach(pr=>{
+      const eps=Object.entries(DB.episodes).filter(([k,ep])=>
+        ep.channel===ch.id&&ep.programme===pr.id&&ep.date&&ep.date.startsWith(m));
+      if(!eps.length)return;
+
+      let prPlan=0,prActual=0;
+      const epRows=eps.sort((a,b)=>a[1].date>b[1].date?1:-1).map(([k,ep])=>{
+        const {planH,actualH,hasActual}=epPVA(ep);
+        const v=hasActual?actualH-planH:null;
+        const vPct=planH>0&&v!==null?Math.round((v/planH)*100):null;
+        prPlan+=planH; prActual+=hasActual?actualH:0;
+        const varColor=v===null?'':v>0?'#fff5f5':v<0?'#f0fdf8':'';
+        return `<div class="drill-ep-row" style="grid-template-columns:1fr 70px 70px 80px 80px 110px;background:${varColor}">
+          <div>${ep.label} <span class="text-muted">${ep.date}</span> ${statusBadge(ep.status)}</div>
+          <div style="color:var(--accent);font-weight:600">${planH>0?planH.toFixed(1)+'h':'—'}</div>
+          <div style="color:var(--success);font-weight:600">${hasActual?actualH.toFixed(1)+'h':'—'}</div>
+          <div class="${varCls(v||0)}">${v!==null?varSign(v)+v.toFixed(1)+'h':'—'}</div>
+          <div>${vPct!==null?`<span class="pill ${pillV(v)}">${varSign(vPct)+vPct+'%'}</span>`:'—'}</div>
+          <div><button class="btn btn-sm" onclick="jumpToEp('${ch.id}','${pr.id}','${k}')"><i class="ti ti-arrow-right"></i>Open</button></div>
+        </div>`;
+      }).join('');
+
+      if(!epRows)return;
+      chPlan+=prPlan;
+      const prActualFinal=prActual;
+      chActual+=prActualFinal;
+      const prV=prActualFinal>0?prActualFinal-prPlan:null;
+      const prVPct=prPlan>0&&prV!==null?Math.round((prV/prPlan)*100):null;
+
+      progsHtml+=`<div class="drill-prog">
+        <div class="drill-prog-hdr" style="justify-content:space-between">
+          <div style="display:flex;align-items:center;gap:7px">
+            <i class="ti ti-player-play" style="font-size:12px"></i>
+            <span class="fw-600">${pr.name}</span>
+            <span class="text-muted text-sm">${pr.type}</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px">
+            <span style="font-size:12px;color:var(--accent)">${prPlan.toFixed(1)}h plan</span>
+            ${prActualFinal>0?`<span style="font-size:12px;color:var(--success)">${prActualFinal.toFixed(1)}h actual</span>`:''}
+            ${prV!==null?`<span class="pill ${pillV(prV)}">${varSign(prV)+prV.toFixed(1)}h (${varSign(prVPct||0)+(prVPct||0)}%)</span>`:''}
+          </div>
+        </div>
+        <div class="drill-ep-row hdr" style="grid-template-columns:1fr 70px 70px 80px 80px 110px">
+          <div>Episode</div><div>Plan</div><div>Actual</div><div>Variance</div><div>%</div><div></div>
+        </div>
+        ${epRows}
+        <div class="drill-ep-row drill-tot" style="grid-template-columns:1fr 70px 70px 80px 80px 110px">
+          <div>Programme total</div>
+          <div>${prPlan.toFixed(1)}h</div>
+          <div>${prActualFinal>0?prActualFinal.toFixed(1)+'h':'—'}</div>
+          <div class="${varCls(prV||0)}">${prV!==null?varSign(prV)+prV.toFixed(1)+'h':'—'}</div>
+          <div>${prVPct!==null?`<span class="pill ${pillV(prV)}">${varSign(prVPct)+prVPct+'%'}</span>`:'—'}</div>
+          <div></div>
+        </div>
+      </div>`;
+    });
+
+    if(!progsHtml)return;
+    grandPlan+=chPlan; grandActual+=chActual;
+    const chV=chActual>0?chActual-chPlan:null;
+    const chVPct=chPlan>0&&chV!==null?Math.round((chV/chPlan)*100):null;
+
+    html+=`<div class="drill-ch" style="margin-bottom:.875rem">
+      <div class="drill-ch-hdr" style="justify-content:space-between">
+        <div style="display:flex;align-items:center;gap:8px">
+          <div class="ch-dot" style="background:${CH_COLORS[ch.id]||'#888'}"></div>
+          <span>${ch.name}</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="opacity:.8;font-size:12px">${chPlan.toFixed(1)}h plan</span>
+          ${chActual>0?`<span style="opacity:.8;font-size:12px">${chActual.toFixed(1)}h actual</span>`:''}
+          ${chV!==null?`<span class="pill" style="background:rgba(255,255,255,.2);color:#fff;border:none">${varSign(chV)+chV.toFixed(1)}h (${varSign(chVPct||0)+(chVPct||0)}%)</span>`:''}
+        </div>
+      </div>
+      ${progsHtml}
+    </div>`;
+  });
+
+  // Grand total
+  const gV=grandActual>0?grandActual-grandPlan:null;
+  const gVPct=grandPlan>0&&gV!==null?Math.round((gV/grandPlan)*100):null;
+  const sumBar=grandPlan>0?`<div class="metrics m4" style="margin-bottom:.875rem">
+    <div class="metric"><div class="metric-val" style="color:var(--accent)">${grandPlan.toFixed(1)}h</div><div class="metric-lbl">Grand plan total</div></div>
+    <div class="metric"><div class="metric-val" style="color:var(--success)">${grandActual>0?grandActual.toFixed(1)+'h':'No actual data'}</div><div class="metric-lbl">Grand actual total</div></div>
+    <div class="metric ${gV!==null&&gV>0?'m-danger':gV!==null&&gV<0?'m-ok':''}"><div class="metric-val">${gV!==null?varSign(gV)+gV.toFixed(1)+'h':'—'}</div><div class="metric-lbl">Total variance</div></div>
+    <div class="metric ${gV!==null&&gV>0?'m-danger':gV!==null&&gV<0?'m-ok':''}"><div class="metric-val">${gVPct!==null?varSign(gVPct)+gVPct+'%':'—'}</div><div class="metric-lbl">Variance %</div></div>
+  </div>`:'';
+
+  document.getElementById('pva-content').innerHTML=(sumBar||'')+
+    (html||'<div class="empty-state"><i class="ti ti-arrows-diff"></i><p>No plan data in '+fmtMonth(m)+'. Create episodes and add plan hours.</p></div>');
+}
+
+/* ═══════════════════════════════════════════
+   REPORT 4: EXCEPTIONS
+═══════════════════════════════════════════ */
+function renderExceptions(){
+  const m=getMonth();
+  document.getElementById('exc-month-lbl').textContent=fmtMonth(m);
+  const flags=[];
+
+  Object.entries(DB.episodes).forEach(([k,ep])=>{
+    if(!ep.date||!ep.date.startsWith(m))return;
+    const ch=DB.channels.find(c=>c.id===ep.channel);
+    const pr=(DB.programmes[ep.channel]||[]).find(p=>p.id===ep.programme);
+    const label=`${ch?.name||'?'} / ${pr?.name||'?'} / ${ep.label}`;
+
+    // Missing / zero-hour entries
+    (ep.activities||[]).forEach(a=>{
+      a.workers.forEach(w=>{
+        if(!(parseFloat(w.hours)>0)){
+          flags.push({type:'red',msg:`<b>Missing hours</b> — ${label} · Activity: <i>${a.activity}</i> · ${w.wid&&DB.workers[w.wid]?DB.workers[w.wid].name:'Unassigned person'}`});
+        }
+      });
+      if(a.workers.length===0){
+        flags.push({type:'warn',msg:`<b>Empty activity</b> — ${label} · Activity: <i>${a.activity}</i> has no people assigned`});
+      }
+    });
+
+    // Unsaved episodes with data
+    if(ep.status==='draft'&&(ep.activities||[]).length>0){
+      flags.push({type:'warn',msg:`<b>Unsaved draft</b> — ${label} has activities but status is Draft`});
+    }
+
+    // External personnel usage
+    (ep.activities||[]).forEach(a=>{
+      a.workers.forEach(w=>{
+        if(w.resType==='External personnel'&&w.wid&&DB.workers[w.wid]){
+          flags.push({type:'info',msg:`<b>External personnel</b> — ${label} · ${DB.workers[w.wid].name} assigned to <i>${a.activity}</i>`});
+        }
+      });
+    });
+  });
+
+  // Overtime: workers exceeding monthly plan
+  Object.values(DB.workers).forEach(wk=>{
+    const used=workerUsed(wk.id,null);
+    const plan=wk.plan||160;
+    if(used>plan){
+      flags.push({type:'red',msg:`<b>Overtime</b> — ${wk.name}: ${used.toFixed(1)}h used of ${plan}h plan (${Math.round(used/plan*100)}%)`});
+    } else if(used/plan>0.9){
+      flags.push({type:'warn',msg:`<b>Near capacity</b> — ${wk.name}: ${used.toFixed(1)}h used of ${plan}h plan (${Math.round(used/plan*100)}%)`});
+    }
+  });
+
+  if(!flags.length){
+    document.getElementById('exceptions-content').innerHTML='<div class="empty-state"><i class="ti ti-circle-check" style="color:var(--success)"></i><p style="color:var(--success)">No exceptions found for '+fmtMonth(m)+'.</p></div>';
+    return;
+  }
+
+  const iconMap={red:'ti-alert-circle',warn:'ti-alert-triangle',info:'ti-info-circle'};
+  const clsMap={red:'exc-red',warn:'exc-warn',info:'exc-info'};
+  document.getElementById('exceptions-content').innerHTML=`
+    <div class="card" style="padding:0;overflow:hidden">
+      ${flags.map(f=>`<div class="exc-row">
+        <div class="exc-icon ${clsMap[f.type]}"><i class="ti ${iconMap[f.type]}"></i></div>
+        <div style="font-size:13px">${f.msg}</div>
+      </div>`).join('')}
+    </div>`;
+}
+
+/* ═══════════════════════════════════════════
+   REPORT 5: PAYROLL EXPORT
+═══════════════════════════════════════════ */
+function populatePayFilters(){
+  const cs=document.getElementById('pay-ch'),ps=document.getElementById('pay-prog'),es=document.getElementById('pay-ep');
+  cs.innerHTML='<option value="">All channels</option>'+DB.channels.map(c=>`<option value="${c.id}">${c.name}</option>`).join('');
+  ps.innerHTML='<option value="">All programmes</option>';
+  es.innerHTML='<option value="">All episodes</option>';
+}
+function onPayChChange(){
+  const cid=document.getElementById('pay-ch').value;
+  const ps=document.getElementById('pay-prog'),es=document.getElementById('pay-ep');
+  ps.innerHTML='<option value="">All programmes</option>';
+  if(cid)ps.innerHTML+=(DB.programmes[cid]||[]).map(p=>`<option value="${p.id}">${p.name}</option>`).join('');
+  es.innerHTML='<option value="">All episodes</option>';
+  renderPayroll();
+}
+function onPayProgChange(){
+  const cid=document.getElementById('pay-ch').value,pid=document.getElementById('pay-prog').value;
+  const es=document.getElementById('pay-ep');
+  es.innerHTML='<option value="">All episodes</option>';
+  if(pid) es.innerHTML+=Object.entries(DB.episodes).filter(([k,v])=>v.channel===cid&&v.programme===pid).map(([k,v])=>`<option value="${k}">${v.label} · ${v.date}</option>`).join('');
+  renderPayroll();
+}
+
+function renderPayroll(){
+  const fch=document.getElementById('pay-ch').value,fpr=document.getElementById('pay-prog').value,fep=document.getElementById('pay-ep').value;
+  const eps=Object.entries(DB.episodes).filter(([k,ep])=>{
+    if(fch&&ep.channel!==fch)return false;
+    if(fpr&&ep.programme!==fpr)return false;
+    if(fep&&k!==fep)return false;
+    return true;
+  });
+  if(!eps.length){ document.getElementById('payroll-content').innerHTML='<div class="empty-state"><i class="ti ti-report-money"></i><p>No episodes match the filter.</p></div>'; return; }
+
+  const byW={};
+  eps.forEach(([k,ep])=>{
+    const ch=DB.channels.find(c=>c.id===ep.channel);
+    const pr=(DB.programmes[ep.channel]||[]).find(p=>p.id===ep.programme);
+    (ep.activities||[]).forEach(a=>a.workers.forEach(w=>{
+      if(!w.wid)return;
+      if(!byW[w.wid])byW[w.wid]={wid:w.wid,hours:0,acts:{},eps:new Set(),resType:w.resType,dept:w.dept,fn:w.fn};
+      byW[w.wid].hours+=parseFloat(w.hours)||0;
+      byW[w.wid].eps.add(`${ch?.name}/${pr?.name}/${ep.label}`);
+      byW[w.wid].acts[a.activity]=(byW[w.wid].acts[a.activity]||0)+(parseFloat(w.hours)||0);
+    }));
+  });
+
+  const rows=Object.values(byW).sort((a,b)=>b.hours-a.hours).map(d=>{
+    const wk=DB.workers[d.wid]; if(!wk)return '';
+    const rate=parseFloat(wk.rate)||0,cost=d.hours*rate;
+    const topAct=Object.entries(d.acts).sort((a,b)=>b[1]-a[1])[0];
+    const rtCls=d.resType==='External personnel'?'pill-ext':'pill-gray';
+    return `<tr><td class="fw-600">${wk.name}</td>
+      <td class="text-muted">${wk.position||'—'}</td>
+      <td><span class="pill ${rtCls}">${d.resType||'Employee'}</span></td>
+      <td>${d.dept||'—'}</td><td>${d.fn||'—'}</td>
+      <td class="fw-600">${d.hours.toFixed(1)}</td>
+      <td>${rate>0?rate+' AZN/h':'—'}</td>
+      <td class="fw-600">${cost>0?cost.toFixed(2)+' AZN':'—'}</td>
+      <td class="text-muted text-sm">${topAct?topAct[0]:'—'}</td>
+      <td class="text-muted text-sm">${[...d.eps].length}ep</td></tr>`;
+  }).join('');
+
+  const totH=Object.values(byW).reduce((s,d)=>s+d.hours,0);
+  const totCost=Object.values(byW).reduce((s,d)=>s+d.hours*(parseFloat(DB.workers[d.wid]?.rate)||0),0);
+
+  document.getElementById('payroll-content').innerHTML=`
+    <div class="export-bar">
+      <i class="ti ti-circle-check"></i>
+      <p>Export ready — <strong>${Object.keys(byW).length} workers</strong> · <strong>${totH.toFixed(1)}h</strong>${totCost>0?' · <strong>'+totCost.toFixed(2)+' AZN</strong>':''}</p>
+      <button class="btn btn-sm btn-success" onclick="doExportCSV()"><i class="ti ti-download"></i>CSV</button>
+      <button class="btn btn-sm" onclick="doExportJSON()"><i class="ti ti-download"></i>JSON</button>
+    </div>
+    <div class="card" style="padding:0;overflow:hidden">
+      <table class="dtbl compact"><thead><tr>
+        <th>Name</th><th>Position</th><th>Resource type</th><th>Dept</th><th>Function</th>
+        <th>Hours</th><th>Rate</th><th>Cost (AZN)</th><th>Primary activity</th><th>Episodes</th>
+      </tr></thead>
+      <tbody>${rows||'<tr><td colspan="9" style="color:var(--text3);text-align:center">No data</td></tr>'}</tbody>
+      <tfoot><tr><td colspan="5">TOTAL</td><td>${totH.toFixed(1)}</td><td>—</td><td>${totCost>0?totCost.toFixed(2)+' AZN':'—'}</td><td colspan="2"></td></tr></tfoot>
+      </table>
+    </div>`;
+
+  // mark exported
+  eps.forEach(([k])=>{ if(DB.episodes[k]&&DB.episodes[k].status==='saved') DB.episodes[k].status='exported'; });
+  saveDB();
+}
+
+function doExportCSV(){
+  const fch=document.getElementById('pay-ch').value,fpr=document.getElementById('pay-prog').value,fep=document.getElementById('pay-ep').value;
+  const eps=Object.entries(DB.episodes).filter(([k,ep])=>{ if(fch&&ep.channel!==fch)return false; if(fpr&&ep.programme!==fpr)return false; if(fep&&k!==fep)return false; return true; });
+  const byW={};
+  eps.forEach(([k,ep])=>(ep.activities||[]).forEach(a=>a.workers.forEach(w=>{ if(!w.wid)return; if(!byW[w.wid])byW[w.wid]={wid:w.wid,hours:0,resType:w.resType,dept:w.dept,fn:w.fn}; byW[w.wid].hours+=parseFloat(w.hours)||0; })));
+  let csv='Name,Position,Resource Type,Department,Function,Hours,Rate (AZN/h),Total Cost (AZN)\n';
+  Object.values(byW).forEach(d=>{ const wk=DB.workers[d.wid];if(!wk)return;const rate=parseFloat(wk.rate)||0; csv+=`"${wk.name}","${wk.position||''}","${d.resType}","${d.dept}","${d.fn}",${d.hours.toFixed(1)},${rate},${(d.hours*rate).toFixed(2)}\n`; });
+  const a=document.createElement('a'); a.href='data:text/csv,'+encodeURIComponent(csv); a.download=`payroll_${getMonth()}.csv`; a.click();
+  toast('CSV exported','ti-download');
+}
+function doExportJSON(){ const a=document.createElement('a'); a.href='data:application/json,'+encodeURIComponent(JSON.stringify(DB,null,2)); a.download=`wfm_${getMonth()}.json`; a.click(); toast('JSON exported','ti-download'); }
+
+/* ═══════════════════════════════════════════
+   ROSTER
+═══════════════════════════════════════════ */
+function renderRoster(){
+  const workers=Object.values(DB.workers);
+  document.getElementById('roster-empty').style.display=workers.length?'none':'block';
+  document.getElementById('roster-tbl').style.display=workers.length?'':'none';
+  document.getElementById('roster-body').innerHTML=workers.map(w=>{
+    const rtCls=w.resType==='External personnel'?'pill-ext':w.resType==='Shared team'?'pill-purple':'pill-blue';
+    return `<tr><td class="fw-600">${w.name}</td>
+      <td>${w.position||'—'}</td>
+      <td><span class="pill ${rtCls}">${w.resType||'Employee'}</span></td>
+      <td>${w.dept||'—'}</td><td>${w.fn||'—'}</td>
+      <td><div style="display:flex;align-items:center;gap:5px"><input type="number" min="0" step="0.5" value="${w.rate||0}" style="width:68px" onchange="updRate('${w.id}',this.value)"><span class="text-muted">AZN/h</span></div></td>
+      <td><div style="display:flex;align-items:center;gap:5px"><input type="number" min="0" max="300" value="${w.plan||160}" style="width:68px" onchange="updPlan('${w.id}',this.value)"><span class="text-muted">h</span></div></td>
+      <td><span class="pill pill-ok">Active</span></td>
+      <td><button class="icon-btn" onclick="rmWorker('${w.id}')"><i class="ti ti-trash"></i></button></td></tr>`;
+  }).join('');
+}
+function updPlan(id,v){ if(DB.workers[id]){DB.workers[id].plan=parseInt(v)||160;saveDB();} }
+function updRate(id,v){ if(DB.workers[id]){DB.workers[id].rate=parseFloat(v)||0;saveDB();} }
+function rmWorker(id){ if(confirm('Remove this person?')){delete DB.workers[id];saveDB();renderRoster();toast('Removed','ti-trash');} }
+
+/* ═══════════════════════════════════════════
+   SETTINGS
+═══════════════════════════════════════════ */
+function updateMonth(v){ DB.month=v;saveDB();document.getElementById('top-month').textContent=fmtMonth(v); }
+function renderSettingsPage(){
+  document.getElementById('setting-month').value=DB.month||'';
+  document.getElementById('settings-ch-list').innerHTML=DB.channels.map(c=>`
+    <div class="flex gap-sm" style="padding:.4rem 0;border-bottom:1px solid var(--border)">
+      <div class="ch-dot" style="background:${CH_COLORS[c.id]||'#888'}"></div>
+      <span class="fw-600" style="width:185px">${c.name}</span>
+      <span class="text-muted">${(DB.programmes[c.id]||[]).length} programmes</span>
+      <div style="margin-left:auto;display:flex;flex-wrap:wrap;gap:3px">${(DB.programmes[c.id]||[]).map(p=>`<span class="pill pill-gray">${p.name}</span>`).join('')}</div>
+    </div>`).join('');
+}
+function exportAll(){ const a=document.createElement('a');a.href='data:application/json,'+encodeURIComponent(JSON.stringify(DB,null,2));a.download='wfm_aztv_export.json';a.click(); }
+function clearAll(){ if(confirm('Reset ALL data?')){localStorage.removeItem('wfm_aztv_v8');location.reload();} }
+
+/* ═══════════════════════════════════════════
+   JUMP TO EPISODE (from report)
+═══════════════════════════════════════════ */
+function jumpToEp(chId,progId,epId){
+  setPage('allocation');
+  selCh(chId); selProg(progId); selEp(epId);
+}
+
+/* ═══════════════════════════════════════════
+   MODALS
+═══════════════════════════════════════════ */
+function openModal(h){ document.getElementById('modal-root').innerHTML=`<div class="modal-overlay" onclick="closeMO(event)">${h}</div>`; }
+function closeMO(e){ if(!e||e.target.classList.contains('modal-overlay'))document.getElementById('modal-root').innerHTML=''; }
+function closeM(){ document.getElementById('modal-root').innerHTML=''; }
+
+// ADD EPISODE — with workflow type auto-detect from programme
+function showAddEp(){
+  const prog=getActiveProg();
+  const wfType=prog?.wfType||'Non-live studio';
+  const wfSubset=WF_SUBSETS[wfType]||WF_SUBSETS['Non-live studio'];
+  const subset=wfSubset.map(i=>ACT_ALL[i]);
+  const today=new Date().toISOString().split('T')[0];
+
+  openModal(`<div class="modal-box" onclick="event.stopPropagation()">
+    <div class="modal-title"><i class="ti ti-calendar-plus"></i>New episode — ${prog?.name||'Programme'}</div>
+    <div class="fg"><label class="fl">Broadcast date</label><input type="date" id="m-ep-date" value="${today}"></div>
+    <div class="fg"><label class="fl">Episode label</label><input id="m-ep-label" placeholder="e.g. 15 May buraxılışı"></div>
+    <div class="fg"><label class="fl">Notes (optional)</label><input id="m-ep-note" placeholder="Brief description"></div>
+    <div class="fg">
+      <label class="fl">Workflow type</label>
+      <div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:4px">
+        ${WF_TYPES.map(wf=>`<div class="wf-chip${wf===wfType?' active':''}" onclick="selectWfChip(this,'${wf}')" data-wf="${wf}">${wf}</div>`).join('')}
+      </div>
+      <input type="hidden" id="m-ep-wf" value="${wfType}">
+    </div>
+    <div style="background:var(--accent-light);border-radius:var(--radius);padding:.625rem .875rem;margin-bottom:.75rem">
+      <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--accent-dark);margin-bottom:.4rem">Activities that will be loaded (${subset.length})</div>
+      <div id="m-ep-acts-preview" style="display:flex;flex-direction:column;gap:3px">
+        ${subset.map((a,i)=>`<div style="font-size:12px;color:var(--accent-dark)"><span style="opacity:.5">${i+1}.</span> ${a}</div>`).join('')}
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-primary" style="flex:1" onclick="addEp()"><i class="ti ti-check"></i>Create episode</button>
+      <button class="btn" onclick="closeM()">Cancel</button>
+    </div>
+  </div>`);
+}
+
+function selectWfChip(el,wf){
+  document.querySelectorAll('.wf-chip').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('m-ep-wf').value=wf;
+  // update preview
+  const indices=WF_SUBSETS[wf]||WF_SUBSETS['Non-live studio'];
+  const subset=indices.map(i=>ACT_ALL[i]);
+  document.getElementById('m-ep-acts-preview').innerHTML=subset.map((a,i)=>`<div style="font-size:12px;color:var(--accent-dark)"><span style="opacity:.5">${i+1}.</span> ${a}</div>`).join('');
+}
+
+function addEp(){
+  const date=document.getElementById('m-ep-date').value;
+  const label=document.getElementById('m-ep-label').value.trim();
+  const note=document.getElementById('m-ep-note').value.trim();
+  const wfType=document.getElementById('m-ep-wf').value;
+  if(!date){ toast('Please select a date','ti-alert'); return; }
+  if(!label){ toast('Please enter an episode label','ti-alert'); return; }
+
+  // Auto-load activities from workflow subset
+  const indices=WF_SUBSETS[wfType]||WF_SUBSETS['Non-live studio'];
+  const planActivities=indices.map(i=>({activity:ACT_ALL[i],workers:[]}));
+  const actualActivities=[];
+
+  const id='ep_'+Date.now();
+  DB.episodes[id]={channel:ST.channel,programme:ST.programme,date,label,note,wfType,status:'draft',planActivities,actualActivities};
+  saveDB(); closeM(); renderEpStrip(); selEp(id);
+  toast('Episode created — activities auto-loaded','ti-calendar-plus');
+}
+
+// ADD WORKER
+function showAddWorker(){
+  const posOpts=POSITIONS.map(p=>`<option>${p}</option>`).join('');
+  const rtOpts=RES_TYPES.map(r=>`<option>${r}</option>`).join('');
+  const dOpts=DEPARTMENTS.map(d=>`<option>${d}</option>`).join('');
+  const fOpts=FUNCTIONS.map(f=>`<option>${f}</option>`).join('');
+  openModal(`<div class="modal-box" onclick="event.stopPropagation()">
+    <div class="modal-title"><i class="ti ti-user-plus"></i>Add person to roster</div>
+    <div class="grid2">
+      <div class="fg"><label class="fl">Full name</label><input id="m-w-name" placeholder="Name Surname" autofocus></div>
+      <div class="fg"><label class="fl">Position / Role</label><select id="m-w-pos"><option value="">— select —</option>${posOpts}</select></div>
+    </div>
+    <div class="grid2">
+      <div class="fg"><label class="fl">Resource type</label><select id="m-w-rt">${rtOpts}</select></div>
+      <div class="fg"><label class="fl">Department</label><select id="m-w-dept">${dOpts}</select></div>
+    </div>
+    <div class="fg"><label class="fl">Function</label><select id="m-w-fn">${fOpts}</select></div>
+    <div class="grid2">
+      <div class="fg"><label class="fl">Rate (AZN/h)</label><input type="number" id="m-w-rate" value="0" min="0" step="0.5"></div>
+      <div class="fg"><label class="fl">Monthly plan (h)</label><input type="number" id="m-w-plan" value="160" min="0"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-primary" style="flex:1" onclick="addWorker()"><i class="ti ti-check"></i>Add</button>
+      <button class="btn" onclick="closeM()">Cancel</button>
+    </div>
+  </div>`);
+}
+function addWorker(){
+  const name=document.getElementById('m-w-name').value.trim();
+  if(!name){toast('Please enter a name','ti-alert');return;}
+  const id='w_'+Date.now();
+  DB.workers[id]={id,name,position:document.getElementById('m-w-pos').value.trim(),resType:document.getElementById('m-w-rt').value,dept:document.getElementById('m-w-dept').value,fn:document.getElementById('m-w-fn').value,rate:parseFloat(document.getElementById('m-w-rate').value)||0,plan:parseInt(document.getElementById('m-w-plan').value)||160};
+  saveDB();closeM();renderRoster();toast(`${name} added`,'ti-user-check');
+}
+
+// ADD PROGRAMME (with workflow type)
+function showAddProg(){
+  const icon=isRadio(ST.channel)?'ti-radio':'ti-player-play';
+  const wtOpts=WF_TYPES.map(w=>`<option>${w}</option>`).join('');
+  openModal(`<div class="modal-box" onclick="event.stopPropagation()">
+    <div class="modal-title"><i class="ti ${icon}"></i>Add programme</div>
+    <div class="fg"><label class="fl">Programme name</label><input id="m-p-name" placeholder="Programme name" autofocus></div>
+    <div class="grid2">
+      <div class="fg"><label class="fl">Type</label><select id="m-p-type">
+        <option>Talk show</option><option>Documentary</option><option>Entertainment</option>
+        <option>News magazine</option><option>Morning show</option><option>Sports commentary</option>
+        <option>Music programme</option><option>News bulletin</option><option>Contest</option>
+      </select></div>
+      <div class="fg"><label class="fl">Workflow type</label><select id="m-p-wf">${wtOpts}</select></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-primary" style="flex:1" onclick="addProg()"><i class="ti ti-check"></i>Add</button>
+      <button class="btn" onclick="closeM()">Cancel</button>
+    </div>
+  </div>`);
+}
+function addProg(){
+  const name=document.getElementById('m-p-name').value.trim();if(!name)return;
+  const id='p_'+Date.now();
+  if(!DB.programmes[ST.channel])DB.programmes[ST.channel]=[];
+  DB.programmes[ST.channel].push({id,name,type:document.getElementById('m-p-type').value,wfType:document.getElementById('m-p-wf').value});
+  saveDB();closeM();renderSidebar();toast('Programme added','ti-check');
+}
+
+// ADD CHANNEL
+function showAddCh(){
+  openModal(`<div class="modal-box" onclick="event.stopPropagation()">
+    <div class="modal-title"><i class="ti ti-device-tv"></i>Add channel</div>
+    <div class="fg"><label class="fl">Channel name</label><input id="m-ch-name" placeholder="Channel name" autofocus></div>
+    <div class="fg"><label class="fl">Description / frequency</label><input id="m-ch-sub" placeholder="e.g. 105 FM"></div>
+    <div class="modal-footer">
+      <button class="btn btn-primary" style="flex:1" onclick="addCh()"><i class="ti ti-check"></i>Add</button>
+      <button class="btn" onclick="closeM()">Cancel</button>
+    </div>
+  </div>`);
+}
+function addCh(){
+  const name=document.getElementById('m-ch-name').value.trim();if(!name)return;
+  const id='ch_'+Date.now();
+  DB.channels.push({id,name,sub:document.getElementById('m-ch-sub').value});
+  if(!DB.programmes[id])DB.programmes[id]=[];
+  saveDB();closeM();renderSidebar();renderSettingsPage();toast('Channel added','ti-check');
+}
+
+/* ═══════════════════════════════════════════
+   INIT
+═══════════════════════════════════════════ */
+loadDB();
+seedDemoData();
+saveDB();
+DB.month=DB.month||new Date().toISOString().substr(0,7);
+document.getElementById('top-month').textContent=fmtMonth(DB.month);
+renderSidebar();
+</script>
+</body>
+</html>
